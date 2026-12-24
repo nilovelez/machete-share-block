@@ -21,6 +21,7 @@ Decided by Nilo on 2026-12-24:
   - Without a page being displayed (REST API, cron), it shares the post.
 - Links that share the page carry the URL template in `data-share-url`, and `src/view.js` rebuilds them with the canonical URL of the page (`link[rel="canonical"]`, then `og:url`, then the current address), which is how Yoast SEO and Rank Math canonical URLs are used. Links to a post of a loop don't have it and stay as the server printed them.
 - The networks are defined only in PHP (`get_networks()`). The editor gets them from an inline script, `window.macheteShareBlock`. To add one: `get_networks()`, its attribute in `src/block.json`, the attributes read in `src/edit.js` and its color in `src/style.scss`.
+- **Button colors are the official ones of each network** (Nilo's requirement). Never pick a color for its contrast alone: check the brand kit. Checked on 2026-12-24 in the downloads of Meta's Brand Resource Center: WhatsApp green `#25d366` and black `#111b21` (https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/), Facebook blue `#0866ff` (https://www.meta.com/brand/resources/facebook/logo/). LinkedIn, X and Pinterest have not been checked yet.
 - `build/` is committed. Run `npm run build` before committing a change in `src/`: `npm start` leaves a development build.
 - The release zip is built with `git archive`; `.gitattributes` keeps the development files out. `src/` is not in the zip: it is public in this repository.
 - The version is in `machete-share-block.php`, `readme.txt` (`Stable tag`), `src/block.json`, `package.json` and `package-lock.json`.
@@ -44,6 +45,6 @@ Decided by Nilo on 2026-12-24:
 
 - Reproduced on the published 0.1.1: with JavaScript, every block in a loop shared the list; without it, a block in the header or footer of an archive shared the first post. Fixed with the rule described above.
 - Titles are shared as plain text (`&` and not `&#038;` or `&amp;`).
-- WhatsApp button background changed from `#25d366` to `#075e54`, WhatsApp's dark teal: contrast with the white text goes from 1.98 to 7.67.
+- Contrast, with official colors only: the WhatsApp button keeps its green and its text is now dark (from 1.98 to 8.80), as in the buttons of whatsapp.com. The Facebook blue is updated to the one of its current logo (from 4.23 to 4.82).
 - Moved the code of `render.php` to a class, which also removes the Plugin Check prefix warnings.
 - Tested on Playground: header, footer, inherited and custom query loops, post content inside a loop, home, category (page 1 and 2), search, single post and page, with and without JavaScript, and the REST API. Twenty Twenty-One and the default block theme on WordPress 7.2, and block templates on WordPress 6.4 with PHP 7.4. A theme that leaves a loop unfinished is covered too.

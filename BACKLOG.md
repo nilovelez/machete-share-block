@@ -10,7 +10,10 @@ Waiting for Nilo's decision:
 
 - The plugin declares WordPress 6.4, but the block does not load in the editor before 6.6: its script needs `react-jsx-runtime`. 0.1.0 and 0.1.1 have the same problem. Raise "Requires at least" to 6.6.
 - Accessibility: the accessible name ("Share on Facebook") does not contain the visible text ("Share this"). Fixing it affects the translated string "Share on %s".
-- Accessibility: white on the Facebook blue (`#1877f2`) has a contrast of 4.23, under the 4.5 minimum. Facebook's current blue, `#0866ff`, gives 4.82.
+
+To do:
+
+- Check the LinkedIn, X and Pinterest colors against their official brand kits.
 
 Directory page:
 
