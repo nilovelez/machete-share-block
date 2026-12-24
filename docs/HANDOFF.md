@@ -2,6 +2,16 @@
 
 What a new session needs to know to continue: how the project is set up, what has been done and why. Pending work is in [BACKLOG.md](../BACKLOG.md); the current status and the session log are in [guppy/STATUS.md](../guppy/STATUS.md).
 
+## Scope and relationship with Machete
+
+Decided by Nilo on 2026-12-24:
+
+- This repository is where the social share block is developed. Machete will include the block, compiled, in its Social module. The model is Gutenberg and WordPress: an optional plugin where the feature is developed.
+- This plugin is a small satellite of Machete, for people who only want the share block. It has the block and nothing else: no settings page, automatic insertion or shortcode. Those stay in Machete, the mature plugin with all the options.
+- Both plugins register the same block name and attributes, so blocks already inserted in posts keep working when a site changes from one plugin to the other.
+- When Machete provides the block, this plugin steps aside (it does not register it) instead of deactivating itself. If it deactivated itself, blocks would disappear on sites with an old Machete or with its Social module turned off, and it would not come back when Machete is removed.
+- Order: finish this plugin first, then the integration.
+
 ## How the project works
 
 - The plugin registers one dynamic block, `machete/machete-share-block`, from `build/`. The source is in `src/`; never edit `build/` by hand.
