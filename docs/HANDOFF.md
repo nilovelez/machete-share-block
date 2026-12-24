@@ -7,7 +7,7 @@ What a new session needs to know to continue: how the project is set up, what ha
 State at the end of the session of 2026-12-25:
 
 - Work happens in `development`. Milestone 1 is finished and merged into `main`. WordPress.org has 0.1.1.
-- The first feature of milestone 2, the look and colors of the buttons, is done in `development`, not in `main` or released. Next is choosing and sorting the networks: Nilo wants to see a proposal first. See "Milestone 2" below.
+- The first feature of milestone 2, the look and colors of the buttons, is done and merged into `main`, not released. Next is choosing and sorting the networks: Nilo wants to see a proposal first. See "Milestone 2" below.
 - Pending check, from 2026-12-25: that WordPress.org serves the 0.1.1 package and that it is identical to the release in git (tag `v0.1.1`). WordPress.org holds releases for 6 hours.
 
 ## Scope and relationship with Machete
