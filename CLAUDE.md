@@ -4,6 +4,14 @@ This plugin is published on WordPress.org: https://wordpress.org/plugins/machete
 
 Its strings are translated by volunteers on translate.wordpress.org. Adding a string is fine, but changing or removing one from the last published version drops its translations in every language, so only do it when there is a good reason, with the developer's approval.
 
+## Approval
+
+Nilo approves the work. Do only what is approved, and nothing beyond it.
+
+- If you find a problem along the way, report it and wait: don't fix it on your own.
+- Approval to fix a problem is not approval of the solution. If there is more than one way to do it, or it changes what users see (colors, texts, design), show the proposal first.
+- When asked to check something, check it and report the result, without changing anything.
+
 ## Project notes
 
 - `docs/HANDOFF.md`: how the project works, what has been done and why. Update it when a session changes any of that.
