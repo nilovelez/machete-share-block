@@ -54,7 +54,7 @@
 	}
 
 	.machete-share-block__button--facebook {
-		background-color: #0866ff;
+		background-color: #1877f2;
 	}
 
 	.machete-share-block__button--x {
@@ -65,11 +65,8 @@
 		background-color: #0a66c2;
 	}
 
-	// White on this green is not legible: WhatsApp uses its official black on it.
-	.machete-share-block__button--whatsapp,
-	a.machete-share-block__button--whatsapp:hover {
+	.machete-share-block__button--whatsapp {
 		background-color: #25d366;
-		color: #111b21;
 	}
 
 	.machete-share-block__button--pinterest {

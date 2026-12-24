@@ -13,7 +13,7 @@ Notes:
 
 Newest entries first. One per work session, brief.
 
-- 2026-12-24: Milestone 1: each block shares the current page, or the post when it is inside a loop; networks defined once; official WhatsApp and Facebook colors with enough contrast; code moved to a class. Details in `docs/HANDOFF.md`.
+- 2026-12-24: Milestone 1: each block shares the current page, or the post when it is inside a loop; networks defined once; code moved to a class; WordPress 6.6 required. The button colors stay as in 0.1.1. Details in `docs/HANDOFF.md`.
 - 2026-12-24: Released 0.1.1: SVN r3890570, committed by Nilo. SVN `trunk/` and `tags/0.1.1` are identical to the git release. Added `BACKLOG.md` and `docs/HANDOFF.md`.
 - 2026-12-24: Prepared 0.1.1. Tested on Playground with WordPress 7.2 in Chrome: insert, toggle a network, change the icon size, save, reload, and the front end with and without JavaScript. The translatable strings are the same as in 0.1.0.
 - 2026-12-24: Added the block sources, `package.json`, its lock file and the design files from Nilo's original development folder. A development build from them, with the locked dependencies, is identical to the published `build/`.
