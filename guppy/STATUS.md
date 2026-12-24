@@ -1,8 +1,8 @@
 # Status
 
-Version 0.1.0 is published on the WordPress.org plugin directory (SVN r3487284, `tags/0.1.0`): https://wordpress.org/plugins/machete-share-block/. Development has moved from SVN to this repository, which holds the published files, the block sources (`src/`), the WordPress.org icons and the development setup (Playground blueprint, Composer with WPCS 3).
+Version 0.1.1 is published in the WordPress.org SVN (r3890570, `tags/0.1.1`; git tag `v0.1.1`): https://wordpress.org/plugins/machete-share-block/. It is a cleanup release: LinkedIn link fixed for visitors without JavaScript, coding standards clean, production build, tested up to WordPress 7.2.
 
-**Status:** active. Version 0.1.1 is prepared in `main` and not released yet: LinkedIn link fixed for visitors without JavaScript, coding standards clean, production build, tested up to WordPress 7.2. Next: publish it to the WordPress.org SVN, when Nilo approves it.
+**Status:** active. Next: on 2026-12-25, check that WordPress.org serves the 0.1.1 package and that it matches the git release (WordPress.org holds releases for 6 hours). Then plan the integration with Machete (see `BACKLOG.md`).
 
 Notes:
 
@@ -13,6 +13,7 @@ Notes:
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-24: Released 0.1.1: SVN r3890570, committed by Nilo. SVN `trunk/` and `tags/0.1.1` are identical to the git release. Added `BACKLOG.md` and `docs/HANDOFF.md`.
 - 2026-12-24: Prepared 0.1.1. Tested on Playground with WordPress 7.2 in Chrome: insert, toggle a network, change the icon size, save, reload, and the front end with and without JavaScript. The translatable strings are the same as in 0.1.0.
 - 2026-12-24: Added the block sources, `package.json`, its lock file and the design files from Nilo's original development folder. A development build from them, with the locked dependencies, is identical to the published `build/`.
 - 2026-12-24: guppy/STATUS.md created. Imported 0.1.0 from the WordPress.org SVN, added the development setup and registered the project in Guppy. On a Playground site with WordPress 7.2 the plugin activates and the block renders on the server; the editor was not tested. The release archive was checked against SVN `trunk/`.

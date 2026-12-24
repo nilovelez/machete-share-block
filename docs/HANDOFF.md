@@ -19,8 +19,9 @@ What a new session needs to know to continue: how the project is set up, what ha
 - The sources were later recovered from that laptop's folder. A development build from them is identical to the published `build/`, which confirms they are the 0.1.0 sources.
 - An empty `src/save.js` that nothing imported was left out.
 
-### 2026-12-24: 0.1.1 prepared
+### 2026-12-24: 0.1.1 released
 
 - Removed a stray `%s` from the LinkedIn URL in `src/render.php`. It only affected visitors without JavaScript.
 - Coding standards fixes, "Tested up to" 7.2 and a production build (`index.js` goes from 23.7 KB to 6.7 KB). The production build does not generate `blocks-manifest.php`, which the plugin never used.
 - Tested on Playground with WordPress 7.2 in Chrome: insert, toggle a network, change the icon size, save, reload, and the front end with and without JavaScript. The translatable strings are the same as in 0.1.0.
+- Published in SVN r3890570. Claude's session could not commit to SVN (the password is in the macOS keychain, which the session could not open), so Nilo ran the commit in a terminal. The SVN working copy is at `~/repos-svn/machete-share-block`.
