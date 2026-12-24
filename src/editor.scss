@@ -8,3 +8,33 @@
 		cursor: default;
 	}
 }
+
+/* Color settings, in the sidebar. */
+.machete-share-block-colors__rows {
+	margin-top: 12px;
+	border: 1px solid #ddd;
+	border-radius: 2px;
+}
+
+.machete-share-block-colors__row {
+	display: block;
+}
+
+.machete-share-block-colors__row + .machete-share-block-colors__row {
+	border-top: 1px solid #ddd;
+}
+
+.machete-share-block-colors__button.components-button {
+	width: 100%;
+	height: 40px;
+	gap: 8px;
+}
+
+.machete-share-block-colors .block-editor-contrast-checker {
+	margin-top: 12px;
+}
+
+.machete-share-block-colors__palette {
+	width: 244px;
+	padding: 8px;
+}

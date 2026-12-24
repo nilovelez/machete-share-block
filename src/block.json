@@ -60,6 +60,16 @@
 			"type": "boolean",
 			"default": true
 		},
+		"showLabels": {
+			"type": "boolean",
+			"default": true
+		},
+		"buttonColor": {
+			"type": "string"
+		},
+		"buttonTextColor": {
+			"type": "string"
+		},
 		"iconSize": {
 			"type": "number",
 			"default": 16
