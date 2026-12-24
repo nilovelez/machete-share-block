@@ -35,6 +35,25 @@ Decided by Nilo on 2026-12-24:
 - The release zip is built with `git archive`; `.gitattributes` keeps the development files out. `src/` is not in the zip: it is public in this repository.
 - The version is in `machete-share-block.php`, `readme.txt` (`Stable tag`), `src/block.json`, `package.json` and `package-lock.json`.
 
+### Check with every new WordPress version: experimental APIs
+
+`src/edit.js` uses three experimental APIs of the block editor. WordPress can change or remove them in any version, so each new one has to be checked before raising "Tested up to". Nilo decided on 2026-12-25 to keep them.
+
+| API | Package | Used for |
+|---|---|---|
+| `__experimentalUseMultipleOriginColorsAndGradients` | `@wordpress/block-editor` | The palettes the theme allows, with their names |
+| `__experimentalToggleGroupControl` | `@wordpress/components` | The "Network colors" / "Custom" control |
+| `__experimentalToggleGroupControlOption` | `@wordpress/components` | Each option of that control |
+
+Last checked: WordPress 7.2 (and 6.6, the minimum), on 2026-12-25.
+
+How to check: open the editor on the new version, select the block, switch between "Network colors" and "Custom", open both palettes, and look for errors and deprecation notices in the browser console.
+
+- **If they become stable:** change the code to the stable names. If those don't exist in the minimum WordPress version of the plugin, either raise it or keep the experimental name as a fallback.
+- **If they are removed:** rewrite the controls. The stable options today are `useSettings` for the palettes (the groups and their names would be ours) and `RadioControl` for the choice of colors (it looks different).
+
+If one of them disappears, the block fails in the editor. The front end is not affected: PHP prints the buttons.
+
 ## Milestone 2: features for 1.0
 
 Decided by Nilo on 2026-12-24:
