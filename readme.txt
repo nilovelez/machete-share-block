@@ -3,8 +3,8 @@
 
 Contributors:      nilovelez
 Tags:              block, social, share, sharing, social-media
-Tested up to:      6.9
-Stable tag:        0.1.0
+Tested up to:      7.2
+Stable tag:        0.1.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 A beautiful social share block that lets visitors share your content on Facebook, X (Twitter), LinkedIn, WhatsApp, and Pinterest.
@@ -49,6 +49,11 @@ No. All icons are inline SVGs and all styles are bundled with the block. There a
 2. The block rendered on the front end with all five networks enabled.
 
 == Changelog ==
+
+= 0.1.1 =
+* Fixed the LinkedIn share link for visitors without JavaScript.
+* The block scripts and styles are now minified.
+* Tested up to WordPress 7.2.
 
 = 0.1.0 =
 * Initial release.

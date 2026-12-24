@@ -1,6 +1,6 @@
 {
     "name": "machete-share-block",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "A social sharing block with toggleable networks, inline SVG icons, and automatic canonical URL detection.",
     "author": "Nilo Vélez",
     "license": "GPL-2.0-or-later",

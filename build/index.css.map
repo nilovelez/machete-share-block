@@ -1,1 +1,0 @@
-{"version":3,"file":"index.css","mappings":";;;AACA;;EAAA;AAKC;EACC;AAFF,C","sources":["webpack://machete-share-block/./src/editor.scss"],"sourcesContent":["\n/**\n * The following styles get applied inside the editor only.\n */\n\n.wp-block-machete-machete-share-block {\n\tspan.machete-share-block__button {\n\t\tcursor: default;\n\t}\n}\n"],"names":[],"sourceRoot":""}

@@ -2,12 +2,16 @@
 /**
  * Render callback for the Social Share Block.
  *
+ * @package MacheteSocialShareBlock
+ *
  * @var array    $attributes Block attributes.
  * @var string   $content    Block default content.
  * @var WP_Block $block      Block instance.
  */
 
- if ( ! defined('ABSPATH') ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 $machete_share_networks = array(
 	'facebook'  => array(
@@ -77,7 +81,7 @@ foreach ( $machete_share_active as $machete_share_key => $machete_share_data ) {
 			$machete_share_href = 'https://x.com/intent/post?url=' . $machete_share_encoded_url . '&text=' . $machete_share_encoded_title;
 			break;
 		case 'linkedin':
-			$machete_share_href = 'https://www.linkedin.com/shareArticle?url=%s' . $machete_share_encoded_url;
+			$machete_share_href = 'https://www.linkedin.com/shareArticle?url=' . $machete_share_encoded_url;
 			break;
 		case 'whatsapp':
 			$machete_share_href = 'https://api.whatsapp.com/send?text=' . $machete_share_encoded_title . '%20' . $machete_share_encoded_url;
