@@ -1,0 +1,25 @@
+<?php
+/**
+ * Plugin Name:       Machete Social Share Block
+ * Description:       A social sharing block with toggleable networks, inline SVG icons, and automatic canonical URL detection.
+ * Version:           0.1.0
+ * Requires at least: 6.4
+ * Requires PHP:      7.4
+ * Author:            Nilo Vélez
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       machete-share-block
+ *
+ * @package MacheteSocialShareBlock
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! function_exists( 'machete_share_block_init' ) ) {
+	function machete_share_block_init() {
+		register_block_type( __DIR__ . '/build/' );
+	}
+}
+add_action( 'init', 'machete_share_block_init' );
