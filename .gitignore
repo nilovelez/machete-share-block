@@ -1,6 +1,12 @@
 # Composer and npm dependencies.
 /vendor/
 node_modules/
+npm-debug.log*
+
+# System files and local environment.
+.DS_Store
+.env
+.env.*
 
 # Release zips built with `git archive`.
 /*.zip

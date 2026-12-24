@@ -11,6 +11,22 @@ A WordPress block that lets visitors share your content on Facebook, X (Twitter)
 
 ## Development
 
+The block's source code is in `src/`. `build/` is generated from it and is what WordPress loads: never edit it by hand.
+
+- `src/block.json`: metadata and attributes.
+- `src/index.js` and `src/edit.js`: block registration and editor interface.
+- `src/render.php`: server-side output.
+- `src/view.js`: frontend script.
+- `src/style.scss` and `src/editor.scss`: styles, shared and editor only.
+
+It needs Node.js and npm:
+
+```sh
+npm install
+npm start        # development build, rebuilt on every change
+npm run build    # production build
+```
+
 Run a test site with [WordPress Playground](https://wordpress.org/playground/) from the repository root:
 
 ```sh
