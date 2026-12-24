@@ -6,10 +6,6 @@ Pending work for Machete Social Share Block. The scope and the relationship with
 
 The goal is a finished, tested and polished block that stands on its own. Nilo decides which features go in.
 
-Waiting for Nilo's decision:
-
-- Accessibility: the accessible name ("Share on Facebook") does not contain the visible text ("Share this"). Fixing it affects the translated string "Share on %s".
-
 To do:
 
 - Check the LinkedIn, X and Pinterest colors against their official brand kits.
