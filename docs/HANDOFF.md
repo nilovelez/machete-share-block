@@ -2,6 +2,14 @@
 
 What a new session needs to know to continue: how the project is set up, what has been done and why. Pending work is in [BACKLOG.md](../BACKLOG.md); the current status and the session log are in [guppy/STATUS.md](../guppy/STATUS.md).
 
+## Start here
+
+State at the end of the session of 2026-12-24:
+
+- Work happens in `development`. Milestone 1 is finished and merged into `main`. WordPress.org has 0.1.1.
+- **No code of milestone 2 is written or approved.** Its first feature, the look and colors of the buttons, is at the design stage: see "Milestone 2" below.
+- Pending check, from 2026-12-25: that WordPress.org serves the 0.1.1 package and that it is identical to the release in git (tag `v0.1.1`). WordPress.org holds releases for 6 hours.
+
 ## Scope and relationship with Machete
 
 Decided by Nilo on 2026-12-24:
@@ -26,6 +34,25 @@ Decided by Nilo on 2026-12-24:
 - `build/` is committed. Run `npm run build` before committing a change in `src/`: `npm start` leaves a development build.
 - The release zip is built with `git archive`; `.gitattributes` keeps the development files out. `src/` is not in the zip: it is public in this repository.
 - The version is in `machete-share-block.php`, `readme.txt` (`Stable tag`), `src/block.json`, `package.json` and `package-lock.json`.
+
+## Milestone 2: features for 1.0
+
+Decided by Nilo on 2026-12-24:
+
+- **Look of the buttons: in.** Icon and text, or only the icon. In the same place, the colors: the official one of each network, or one chosen for all the buttons.
+  - The color control has to be the editor's own, obeying the theme's `theme.json`: only the theme's colors when the palette is closed, and the free color picker when it is allowed.
+  - Nilo's idea for storing it: one attribute that takes a hexadecimal color or the name of a palette color, such as `primary`.
+- **Choosing the networks: in.** Instead of a toggle for each one, an interface to add, remove and sort them, saved as an ordered array. He wants to see a proposal first; it is not written yet. Published blocks store one boolean per network (`"pinterest":false`) and have to keep looking the same.
+- **More networks: not now**, in the backlog.
+- **Email and copy link buttons: rejected.**
+
+Order: first the look and colors, then the networks.
+
+Proposed for the look and colors, **not approved yet**:
+
+- Attributes: `showLabels` (boolean, true by default), `buttonColor` and `buttonTextColor` (palette name or hexadecimal). Without them the block looks as it does now. A palette name is printed as `var(--wp--preset--color--<name>)`, and the official color is used if the theme doesn't have it.
+- A second color for the text and icon is Claude's addition: Nilo only asked for one color for the buttons. The reason is that white is not legible on a light background.
+- When asked to approve this, Nilo answered "no" and asked to see the interface first. The mockup of the color selector is a private Design canvas in his claude.ai account, "Selector de color del bloque": https://claude.ai/artifact/KNWtjkEHT7UVuusE3MfMTj. He has not given his opinion on it, and it has not been checked on screen.
 
 ## History
 
