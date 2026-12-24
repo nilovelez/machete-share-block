@@ -1,4 +1,3 @@
-
 /**
  * Retrieves the translation of text.
  *
@@ -17,7 +16,7 @@ import {
 	InspectorControls,
 	ColorPalette,
 	ContrastChecker,
-	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis
+	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- No stable way to get all the palettes the theme allows, with their names.
 	__experimentalUseMultipleOriginColorsAndGradients as useMultipleOriginColorsAndGradients,
 } from '@wordpress/block-editor';
 
@@ -29,9 +28,9 @@ import {
 	Button,
 	ColorIndicator,
 	Dropdown,
-	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis
+	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- The segmented control of the editor has no stable version.
 	__experimentalToggleGroupControl as ToggleGroupControl,
-	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis
+	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- Part of ToggleGroupControl.
 	__experimentalToggleGroupControlOption as ToggleGroupControlOption,
 } from '@wordpress/components';
 
@@ -105,10 +104,25 @@ function ColorRow( { label, value, onChange, palettes, disableCustomColors } ) {
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-edit-save/#edit
  *
+ * @param {Object}   props
+ * @param {Object}   props.attributes    Block attributes.
+ * @param {Function} props.setAttributes Updates the block attributes.
  * @return {Element} Element to render.
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const { facebook, x, linkedin, whatsapp, pinterest, iconSize, spacing, buttonPadding, showLabels, buttonColor, buttonTextColor } = attributes;
+	const {
+		facebook,
+		x,
+		linkedin,
+		whatsapp,
+		pinterest,
+		iconSize,
+		spacing,
+		buttonPadding,
+		showLabels,
+		buttonColor,
+		buttonTextColor,
+	} = attributes;
 
 	const networkState = { facebook, x, linkedin, whatsapp, pinterest };
 
@@ -278,7 +292,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<RangeControl
 						__nextHasNoMarginBottom
-						label={ __( 'Button padding (px)', 'machete-share-block' ) }
+						label={ __(
+							'Button padding (px)',
+							'machete-share-block'
+						) }
 						value={ buttonPadding }
 						onChange={ ( value ) =>
 							setAttributes( { buttonPadding: value } )
@@ -303,7 +320,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						style={ { gap: spacing + 'px' } }
 					>
 						{ activeNetworks.map( ( network ) => (
-							<li key={ network.key } className="machete-share-block__item">
+							<li
+								key={ network.key }
+								className="machete-share-block__item"
+							>
 								<span
 									className={ `machete-share-block__button machete-share-block__button--${ network.key }` }
 									aria-label={ network.label }
