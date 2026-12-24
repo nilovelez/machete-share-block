@@ -1,9 +1,9 @@
-
 /**
  * Frontend view script for Social Share Block.
  *
- * Builds share URLs from the page's canonical URL (Yoast / RankMath / generic)
- * or falls back to window.location.href.
+ * Updates the links that share the current page with its canonical URL and title
+ * (Yoast / RankMath / generic), or window.location.href. Links to a post of a
+ * loop have no data-share-url and stay as the server printed them.
  */
 
 ( function () {
@@ -31,43 +31,26 @@
 		return document.title || '';
 	}
 
-	function buildShareUrl( network, pageUrl, pageTitle ) {
-		var encoded = encodeURIComponent( pageUrl );
-		var encodedTitle = encodeURIComponent( pageTitle );
-
-		switch ( network ) {
-			case 'facebook':
-				return 'https://www.facebook.com/sharer/sharer.php?u=' + encoded;
-			case 'x':
-				return 'https://x.com/intent/post?url=' + encoded + '&text=' + encodedTitle;
-			case 'linkedin':
-				return 'https://www.linkedin.com/shareArticle?url=' + encoded;
-			case 'whatsapp':
-				return 'https://api.whatsapp.com/send?text=' + encodedTitle + '%20' + encoded;
-			case 'pinterest':
-				return 'https://pinterest.com/pin/create/button/?url=' + encoded + '&description=' + encodedTitle;
-			default:
-				return '#';
-		}
+	function buildShareUrl( template, pageUrl, pageTitle ) {
+		return template
+			.split( '{url}' )
+			.join( encodeURIComponent( pageUrl ) )
+			.split( '{title}' )
+			.join( encodeURIComponent( pageTitle ) );
 	}
 
 	function init() {
-		var blocks = document.querySelectorAll( '.wp-block-machete-machete-share-block' );
+		var links = document.querySelectorAll( 'a.machete-share-block__button[data-share-url]' );
 
-		if ( ! blocks.length ) {
+		if ( ! links.length ) {
 			return;
 		}
 
 		var pageUrl = getCanonicalUrl();
 		var pageTitle = getPageTitle();
 
-		blocks.forEach( function ( block ) {
-			var links = block.querySelectorAll( 'a.machete-share-block__button[data-network]' );
-
-			links.forEach( function ( link ) {
-				var network = link.getAttribute( 'data-network' );
-				link.href = buildShareUrl( network, pageUrl, pageTitle );
-			} );
+		links.forEach( function ( link ) {
+			link.href = buildShareUrl( link.getAttribute( 'data-share-url' ), pageUrl, pageTitle );
 		} );
 	}
 

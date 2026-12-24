@@ -15,8 +15,12 @@ Decided by Nilo on 2026-12-24:
 ## How the project works
 
 - The plugin registers one dynamic block, `machete/machete-share-block`, from `build/`. The source is in `src/`; never edit `build/` by hand.
-- `src/render.php` prints the share links on the server, with the post's permalink and title. `src/view.js` then rebuilds them in the browser from the page's canonical URL (`link[rel="canonical"]`, then `og:url`, then the current address), which is how Yoast SEO and Rank Math canonical URLs are used. A change to a share URL has to be made in both files.
-- The networks, their icons and their labels are also duplicated, in `src/render.php` and `src/edit.js`.
+- `src/class-machete-share-block.php` has the logic: the networks, what each block shares, and the HTML. `src/render.php` only calls it.
+- **What a block shares.** Inside a post loop, the post of that iteration. Anywhere else (header, footer, content of a page...), the page the visitor is on, even if it is an archive with many posts. Nilo's requirement: a block in the header of a template always shares the current page.
+  - It can't be decided from the current post or the block context: on an archive, WordPress sets the global post to the first one of the list before printing the header. The class remembers the last query that set up a post (`the_post` action) and checks its `in_the_loop`.
+  - Without a page being displayed (REST API, cron), it shares the post.
+- Links that share the page carry the URL template in `data-share-url`, and `src/view.js` rebuilds them with the canonical URL of the page (`link[rel="canonical"]`, then `og:url`, then the current address), which is how Yoast SEO and Rank Math canonical URLs are used. Links to a post of a loop don't have it and stay as the server printed them.
+- The networks are defined only in PHP (`get_networks()`). The editor gets them from an inline script, `window.macheteShareBlock`. To add one: `get_networks()`, its attribute in `src/block.json`, the attributes read in `src/edit.js` and its color in `src/style.scss`.
 - `build/` is committed. Run `npm run build` before committing a change in `src/`: `npm start` leaves a development build.
 - The release zip is built with `git archive`; `.gitattributes` keeps the development files out. `src/` is not in the zip: it is public in this repository.
 - The version is in `machete-share-block.php`, `readme.txt` (`Stable tag`), `src/block.json`, `package.json` and `package-lock.json`.
@@ -35,3 +39,11 @@ Decided by Nilo on 2026-12-24:
 - Coding standards fixes, "Tested up to" 7.2 and a production build (`index.js` goes from 23.7 KB to 6.7 KB). The production build does not generate `blocks-manifest.php`, which the plugin never used.
 - Tested on Playground with WordPress 7.2 in Chrome: insert, toggle a network, change the icon size, save, reload, and the front end with and without JavaScript. The translatable strings are the same as in 0.1.0.
 - Published in SVN r3890570. Claude's session could not commit to SVN (the password is in the macOS keychain, which the session could not open), so Nilo ran the commit in a terminal. The SVN working copy is at `~/repos-svn/machete-share-block`.
+
+### 2026-12-24: milestone 1 of the next version
+
+- Reproduced on the published 0.1.1: with JavaScript, every block in a loop shared the list; without it, a block in the header or footer of an archive shared the first post. Fixed with the rule described above.
+- Titles are shared as plain text (`&` and not `&#038;` or `&amp;`).
+- WhatsApp button background changed from `#25d366` to `#075e54`, WhatsApp's dark teal: contrast with the white text goes from 1.98 to 7.67.
+- Moved the code of `render.php` to a class, which also removes the Plugin Check prefix warnings.
+- Tested on Playground: header, footer, inherited and custom query loops, post content inside a loop, home, category (page 1 and 2), search, single post and page, with and without JavaScript, and the REST API. Twenty Twenty-One and the default block theme on WordPress 7.2, and block templates on WordPress 6.4 with PHP 7.4. A theme that leaves a loop unfinished is covered too.

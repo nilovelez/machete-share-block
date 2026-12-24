@@ -17,6 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/build/class-machete-share-block.php';
+Machete_Share_Block::init();
+
 if ( ! function_exists( 'machete_share_block_init' ) ) {
 	/**
 	 * Registers the block from its compiled files.

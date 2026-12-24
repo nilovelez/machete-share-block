@@ -15,7 +15,7 @@ The block's source code is in `src/`. `build/` is generated from it and is what 
 
 - `src/block.json`: metadata and attributes.
 - `src/index.js` and `src/edit.js`: block registration and editor interface.
-- `src/render.php`: server-side output.
+- `src/class-machete-share-block.php` and `src/render.php`: networks, what each block shares, and server-side output.
 - `src/view.js`: frontend script.
 - `src/style.scss` and `src/editor.scss`: styles, shared and editor only.
 
