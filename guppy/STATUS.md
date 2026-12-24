@@ -2,7 +2,7 @@
 
 Version 0.1.1 is published in the WordPress.org SVN (r3890570, `tags/0.1.1`; git tag `v0.1.1`): https://wordpress.org/plugins/machete-share-block/. It is a cleanup release: LinkedIn link fixed for visitors without JavaScript, coding standards clean, production build, tested up to WordPress 7.2.
 
-**Status:** active. Next: on 2026-12-25, check that WordPress.org serves the 0.1.1 package and that it matches the git release (WordPress.org holds releases for 6 hours). Milestone 1 of phase 1 (fixes, no new features) is done in `main`, not released; two decisions are pending in `BACKLOG.md`. Then milestone 2: features for 1.0.
+**Status:** active. Next: on 2026-12-25, check that WordPress.org serves the 0.1.1 package and that it matches the git release (WordPress.org holds releases for 6 hours). Milestone 1 of phase 1 (fixes, no new features) is done in `main`, not released; decisions are pending in `BACKLOG.md`. Then milestone 2: features for 1.0.
 
 Notes:
 

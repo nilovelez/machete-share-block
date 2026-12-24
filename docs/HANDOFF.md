@@ -48,3 +48,4 @@ Decided by Nilo on 2026-12-24:
 - Contrast, with official colors only: the WhatsApp button keeps its green and its text is now dark (from 1.98 to 8.80), as in the buttons of whatsapp.com. The Facebook blue is updated to the one of its current logo (from 4.23 to 4.82).
 - Moved the code of `render.php` to a class, which also removes the Plugin Check prefix warnings.
 - Tested on Playground: header, footer, inherited and custom query loops, post content inside a loop, home, category (page 1 and 2), search, single post and page, with and without JavaScript, and the REST API. Twenty Twenty-One and the default block theme on WordPress 7.2, and block templates on WordPress 6.4 with PHP 7.4. A theme that leaves a loop unfinished is covered too.
+- Minimum WordPress version raised from 6.4 to 6.6. The editor script needs `react-jsx-runtime`, which WordPress includes since 6.6: before that the block does not load in the editor, 0.1.0 and 0.1.1 included.
