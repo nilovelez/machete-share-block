@@ -4,6 +4,11 @@ This plugin is published on WordPress.org: https://wordpress.org/plugins/machete
 
 Its strings are translated by volunteers on translate.wordpress.org. Adding a string is fine, but changing or removing one from the last published version drops its translations in every language, so only do it when there is a good reason, with the developer's approval.
 
+## Project notes
+
+- `docs/HANDOFF.md`: how the project works, what has been done and why. Update it when a session changes any of that.
+- `BACKLOG.md`: pending work. Add what is left undone, and remove an entry when it is done.
+
 ## Project status (Guppy)
 
 This project publishes its status to Guppy, Nilo's project manager (https://github.com/manuelstone/guppy). Everything Guppy-related lives in `guppy/`, written in English:

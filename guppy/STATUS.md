@@ -7,12 +7,7 @@ Version 0.1.0 is published on the WordPress.org plugin directory (SVN r3487284, 
 Notes:
 
 - `build/` ships the production build (`npm run build`). 0.1.0 shipped a development build.
-- `assets-src/banner-1544x500.png` is Machete's banner, kept as a reference for size and colors. The plugin has no banner of its own yet: don't copy it to `assets/`.
-
-Pending, not changed:
-
-- Without JavaScript, an `&` in the post title is shared as `&#038;` (`src/render.php` encodes the title with its HTML entities). `view.js` hides it when JavaScript runs.
-- Plugin Check gives prefix warnings for the `$machete_share_*` variables of `build/render.php`.
+- Pending work is in `BACKLOG.md`; how the project works and its history, in `docs/HANDOFF.md`.
 
 ## Log
 
