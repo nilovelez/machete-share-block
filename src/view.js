@@ -10,12 +10,12 @@
 	'use strict';
 
 	function getCanonicalUrl() {
-		var link = document.querySelector( 'link[rel="canonical"]' );
+		const link = document.querySelector( 'link[rel="canonical"]' );
 		if ( link && link.href ) {
 			return link.href;
 		}
 
-		var ogUrl = document.querySelector( 'meta[property="og:url"]' );
+		const ogUrl = document.querySelector( 'meta[property="og:url"]' );
 		if ( ogUrl && ogUrl.content ) {
 			return ogUrl.content;
 		}
@@ -24,7 +24,7 @@
 	}
 
 	function getPageTitle() {
-		var ogTitle = document.querySelector( 'meta[property="og:title"]' );
+		const ogTitle = document.querySelector( 'meta[property="og:title"]' );
 		if ( ogTitle && ogTitle.content ) {
 			return ogTitle.content;
 		}
@@ -40,17 +40,23 @@
 	}
 
 	function init() {
-		var links = document.querySelectorAll( 'a.machete-share-block__button[data-share-url]' );
+		const links = document.querySelectorAll(
+			'a.machete-share-block__button[data-share-url]'
+		);
 
 		if ( ! links.length ) {
 			return;
 		}
 
-		var pageUrl = getCanonicalUrl();
-		var pageTitle = getPageTitle();
+		const pageUrl = getCanonicalUrl();
+		const pageTitle = getPageTitle();
 
 		links.forEach( function ( link ) {
-			link.href = buildShareUrl( link.getAttribute( 'data-share-url' ), pageUrl, pageTitle );
+			link.href = buildShareUrl(
+				link.getAttribute( 'data-share-url' ),
+				pageUrl,
+				pageTitle
+			);
 		} );
 	}
 

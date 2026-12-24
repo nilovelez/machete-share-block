@@ -4,10 +4,10 @@ What a new session needs to know to continue: how the project is set up, what ha
 
 ## Start here
 
-State at the end of the session of 2026-12-24:
+State at the end of the session of 2026-12-25:
 
 - Work happens in `development`. Milestone 1 is finished and merged into `main`. WordPress.org has 0.1.1.
-- **No code of milestone 2 is written or approved.** Its first feature, the look and colors of the buttons, is at the design stage: see "Milestone 2" below.
+- The first feature of milestone 2, the look and colors of the buttons, is done and merged into `main`, not released. Next is choosing and sorting the networks: Nilo wants to see a proposal first. See "Milestone 2" below.
 - Pending check, from 2026-12-25: that WordPress.org serves the 0.1.1 package and that it is identical to the release in git (tag `v0.1.1`). WordPress.org holds releases for 6 hours.
 
 ## Scope and relationship with Machete
@@ -35,6 +35,25 @@ Decided by Nilo on 2026-12-24:
 - The release zip is built with `git archive`; `.gitattributes` keeps the development files out. `src/` is not in the zip: it is public in this repository.
 - The version is in `machete-share-block.php`, `readme.txt` (`Stable tag`), `src/block.json`, `package.json` and `package-lock.json`.
 
+### Check with every new WordPress version: experimental APIs
+
+`src/edit.js` uses three experimental APIs of the block editor. WordPress can change or remove them in any version, so each new one has to be checked before raising "Tested up to". Nilo decided on 2026-12-25 to keep them.
+
+| API | Package | Used for |
+|---|---|---|
+| `__experimentalUseMultipleOriginColorsAndGradients` | `@wordpress/block-editor` | The palettes the theme allows, with their names |
+| `__experimentalToggleGroupControl` | `@wordpress/components` | The "Network colors" / "Custom" control |
+| `__experimentalToggleGroupControlOption` | `@wordpress/components` | Each option of that control |
+
+Last checked: WordPress 7.2 (and 6.6, the minimum), on 2026-12-25.
+
+How to check: open the editor on the new version, select the block, switch between "Network colors" and "Custom", open both palettes, and look for errors and deprecation notices in the browser console.
+
+- **If they become stable:** change the code to the stable names. If those don't exist in the minimum WordPress version of the plugin, either raise it or keep the experimental name as a fallback.
+- **If they are removed:** rewrite the controls. The stable options today are `useSettings` for the palettes (the groups and their names would be ours) and `RadioControl` for the choice of colors (it looks different).
+
+If one of them disappears, the block fails in the editor. The front end is not affected: PHP prints the buttons.
+
 ## Milestone 2: features for 1.0
 
 Decided by Nilo on 2026-12-24:
@@ -46,13 +65,19 @@ Decided by Nilo on 2026-12-24:
 - **More networks: not now**, in the backlog.
 - **Email and copy link buttons: rejected.**
 
-Order: first the look and colors, then the networks.
+Order: first the look and colors (done), then the networks.
 
-Proposed for the look and colors, **not approved yet**:
+### Look and colors, as built
 
-- Attributes: `showLabels` (boolean, true by default), `buttonColor` and `buttonTextColor` (palette name or hexadecimal). Without them the block looks as it does now. A palette name is printed as `var(--wp--preset--color--<name>)`, and the official color is used if the theme doesn't have it.
-- A second color for the text and icon is Claude's addition: Nilo only asked for one color for the buttons. The reason is that white is not legible on a light background.
-- When asked to approve this, Nilo answered "no" and asked to see the interface first. The mockup of the color selector is a private Design canvas in his claude.ai account, "Selector de color del bloque": https://claude.ai/artifact/KNWtjkEHT7UVuusE3MfMTj. He has not given his opinion on it, and it has not been checked on screen.
+Approved by Nilo on 2026-12-25. Everything is in the Appearance panel:
+
+- "Show text" (`showLabels`, true by default). Without text, the label is not printed; the links keep their accessible name.
+- "Button colors": "Network colors" or "Custom". Only "Custom" shows the two colors, "Background" (`buttonColor`) and "Text and icon" (`buttonTextColor`). The second one keeps its name when the text is hidden: the color applies to the text too if it is shown later.
+- There is no attribute for the mode: **without any color stored, the block uses the network colors; with either of them, the colors are custom**. Choosing "Custom" stores both initial colors, and "Network colors" deletes them. That is why the palettes have no "Clear" button.
+- The initial colors are those of the Button block in the active theme (`get_initial_colors()`): the styles of `core/button`, then the ones of the `button` element, for which WordPress has its own default. Black and white if one of them can't be used. They are not fixed names because each theme uses different ones (`contrast` and `base` in Twenty Twenty-Five, `primary` and `background` in Twenty Twenty-Two).
+- A color is stored as the name of a palette color or as a hexadecimal color. The name is printed as a CSS variable whose fallback is the initial color, for when the theme changes and does not have it.
+- The native Social Icons block was the reference. It has no choice between network and custom colors: it always shows both colors, empty by default.
+- The icons stay as the inline SVG of the plugin. WordPress has its own in `block_core_social_link_get_icon()`, identical in 6.6 and 7.2, but they are drawn smaller and would change published blocks. Nilo decided not to use them for now.
 
 ## History
 
@@ -77,3 +102,8 @@ Proposed for the look and colors, **not approved yet**:
 - Moved the code of `render.php` to a class, which also removes the Plugin Check prefix warnings.
 - Tested on Playground: header, footer, inherited and custom query loops, post content inside a loop, home, category (page 1 and 2), search, single post and page, with and without JavaScript, and the REST API. Twenty Twenty-One and the default block theme on WordPress 7.2, and block templates on WordPress 6.4 with PHP 7.4. A theme that leaves a loop unfinished is covered too.
 - Minimum WordPress version raised from 6.4 to 6.6. The editor script needs `react-jsx-runtime`, which WordPress includes since 6.6: before that the block does not load in the editor, 0.1.0 and 0.1.1 included.
+
+### 2026-12-25: look and colors of the buttons
+
+- Built as described in "Milestone 2".
+- Tested on Playground in Chrome, on WordPress 7.2 with PHP 8.3 and WordPress 6.6 with PHP 7.4: blocks saved before the change, both color modes, open and closed palettes, custom hexadecimal colors, only one color stored, a palette color that the theme doesn't have, invalid values, the contrast warning, with and without text, save and reload.

@@ -73,7 +73,7 @@ class Machete_Share_Block {
 	}
 
 	/**
-	 * Passes the networks to the block editor script.
+	 * Passes the networks and the initial custom colors to the block editor script.
 	 */
 	public static function add_editor_data() {
 		$networks = array();
@@ -86,9 +86,14 @@ class Machete_Share_Block {
 			);
 		}
 
+		$data = array(
+			'networks'      => $networks,
+			'initialColors' => self::get_initial_colors(),
+		);
+
 		wp_add_inline_script(
 			generate_block_asset_handle( 'machete/machete-share-block', 'editorScript' ),
-			'window.macheteShareBlock = ' . wp_json_encode( array( 'networks' => $networks ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';',
+			'window.macheteShareBlock = ' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';',
 			'before'
 		);
 	}
@@ -164,6 +169,115 @@ class Machete_Share_Block {
 	}
 
 	/**
+	 * Returns the colors a block starts with when custom colors are chosen: the
+	 * ones the Button block has in the active theme.
+	 *
+	 * @return array {
+	 *     @type string $background Palette color name or hexadecimal color.
+	 *     @type string $text       Palette color name or hexadecimal color.
+	 * }
+	 */
+	private static function get_initial_colors() {
+		static $colors = null;
+		if ( null !== $colors ) {
+			return $colors;
+		}
+
+		$block   = wp_get_global_styles( array( 'color' ), array( 'block_name' => 'core/button' ) );
+		$element = wp_get_global_styles( array( 'elements', 'button', 'color' ) );
+
+		$colors = array();
+		foreach ( array( 'background', 'text' ) as $property ) {
+			// If the block has no colors, WordPress returns all the styles instead,
+			// where "background" is an array.
+			$value = $block[ $property ] ?? null;
+			if ( ! is_string( $value ) ) {
+				$value = $element[ $property ] ?? null;
+			}
+			$colors[ $property ] = is_string( $value ) ? self::parse_theme_color( $value ) : '';
+		}
+
+		// One theme color with one of ours could be impossible to read.
+		if ( ! $colors['background'] || ! $colors['text'] ) {
+			$colors = array(
+				'background' => '#000000',
+				'text'       => '#ffffff',
+			);
+		}
+
+		return $colors;
+	}
+
+	/**
+	 * Converts a color of the theme styles to the format the block stores.
+	 *
+	 * @param string $value Color, such as #fff or var(--wp--preset--color--primary).
+	 * @return string Palette color name, hexadecimal color, or empty if it is neither.
+	 */
+	private static function parse_theme_color( $value ) {
+		if ( ! preg_match( '/^(?:var\(--wp--preset--color--|var:preset\|color\|)([\w-]+)/', $value, $matches ) ) {
+			return (string) sanitize_hex_color( $value );
+		}
+
+		foreach ( wp_get_global_settings( array( 'color', 'palette' ) ) as $palette ) {
+			foreach ( $palette as $color ) {
+				if ( _wp_to_kebab_case( $color['slug'] ) === _wp_to_kebab_case( $matches[1] ) ) {
+					return $color['slug'];
+				}
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Returns a stored color as a CSS value.
+	 *
+	 * @param string $color    Palette color name or hexadecimal color.
+	 * @param string $fallback CSS value to use if the color is empty, not valid, or
+	 *                         not in the palette of the theme.
+	 * @return string
+	 */
+	private static function get_css_color( $color, $fallback ) {
+		if ( '#' === substr( $color, 0, 1 ) ) {
+			$hex_color = sanitize_hex_color( $color );
+			return $hex_color ? $hex_color : $fallback;
+		}
+
+		$slug = _wp_to_kebab_case( sanitize_html_class( $color ) );
+		if ( '' === $slug ) {
+			return $fallback;
+		}
+
+		return 'var(--wp--preset--color--' . $slug . ', ' . $fallback . ')';
+	}
+
+	/**
+	 * Returns the inline styles for the custom colors of the buttons.
+	 *
+	 * Without any color stored, the buttons have the color of their network. With
+	 * only one of them, the other is the initial one.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @return string CSS declarations, or empty if there are no custom colors.
+	 */
+	private static function get_color_styles( $attributes ) {
+		$background = $attributes['buttonColor'] ?? '';
+		$text       = $attributes['buttonTextColor'] ?? '';
+
+		if ( '' === $background && '' === $text ) {
+			return '';
+		}
+
+		$initial            = self::get_initial_colors();
+		$initial_background = self::get_css_color( $initial['background'], '#000000' );
+		$initial_text       = self::get_css_color( $initial['text'], '#ffffff' );
+
+		return 'background-color:' . self::get_css_color( $background, $initial_background ) . ';'
+			. 'color:' . self::get_css_color( $text, $initial_text ) . ';';
+	}
+
+	/**
 	 * Returns the HTML of the block.
 	 *
 	 * @param array $attributes Block attributes.
@@ -173,6 +287,8 @@ class Machete_Share_Block {
 		$icon_size      = isset( $attributes['iconSize'] ) ? absint( $attributes['iconSize'] ) : 16;
 		$spacing        = isset( $attributes['spacing'] ) ? absint( $attributes['spacing'] ) : 8;
 		$button_padding = isset( $attributes['buttonPadding'] ) ? absint( $attributes['buttonPadding'] ) : 8;
+		$show_labels    = $attributes['showLabels'] ?? true;
+		$button_style   = 'padding:' . $button_padding . 'px;' . self::get_color_styles( $attributes );
 
 		$target = self::get_share_target();
 		$items  = '';
@@ -198,13 +314,15 @@ class Machete_Share_Block {
 			}
 			$items .= ' target="_blank"';
 			$items .= ' rel="nofollow noopener noreferrer"';
-			$items .= ' style="padding:' . esc_attr( $button_padding ) . 'px;"';
+			$items .= ' style="' . esc_attr( $button_style ) . '"';
 			/* translators: %s: social network name */
 			$items .= ' aria-label="' . esc_attr( sprintf( __( 'Share on %s', 'machete-share-block' ), $network['label'] ) ) . '">';
 			$items .= '<span class="machete-share-block__icon" style="width:' . esc_attr( $icon_size ) . 'px;height:' . esc_attr( $icon_size ) . 'px;">';
 			$items .= $network['icon'];
 			$items .= '</span>';
-			$items .= '<span class="machete-share-block__label">' . esc_html( $network['buttonLabel'] ) . '</span>';
+			if ( $show_labels ) {
+				$items .= '<span class="machete-share-block__label">' . esc_html( $network['buttonLabel'] ) . '</span>';
+			}
 			$items .= '</a>';
 			$items .= '</li>';
 		}
