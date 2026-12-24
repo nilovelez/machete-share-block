@@ -1,0 +1,37 @@
+# Machete Social Share Block
+
+This is the development repository of Machete Social Share Block, published at https://wordpress.org/plugins/machete-share-block/.
+
+A WordPress block that lets visitors share your content on Facebook, X (Twitter), LinkedIn, WhatsApp and Pinterest. See [readme.txt](readme.txt) for the full documentation, FAQ and changelog.
+
+## Requirements
+
+- WordPress 6.4 or later
+- PHP 7.4 or later
+
+## Development
+
+Run a test site with [WordPress Playground](https://wordpress.org/playground/) from the repository root:
+
+```sh
+npx @wp-playground/cli@latest server --blueprint ./blueprint.json --mount-dir . /wordpress/wp-content/plugins/machete-share-block
+```
+
+The site is at `http://127.0.0.1:9400/`. Log in with `admin` / `password`.
+
+Check the WordPress Coding Standards:
+
+```sh
+composer install
+composer lint
+```
+
+Build the release zip from committed files. Development files are left out through the `export-ignore` rules in `.gitattributes`:
+
+```sh
+git archive --format=zip --prefix=machete-share-block/ -o machete-share-block-<version>.zip HEAD
+```
+
+## License
+
+[GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
