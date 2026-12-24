@@ -9,6 +9,7 @@ The goal is a finished, tested and polished block that stands on its own. Nilo d
 To do:
 
 - Check the LinkedIn, X and Pinterest colors against their official brand kits.
+- More networks: Bluesky, Threads and Telegram have been suggested. Not now: Nilo will decide later which ones, if any. Each one needs a new icon, here and in Machete.
 
 Directory page:
 
