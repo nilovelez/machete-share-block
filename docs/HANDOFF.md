@@ -46,7 +46,7 @@ Decided by Nilo on 2026-12-24:
 
 - The post has a fixed ID (`import_id`), the one in `landingPage`.
 - A small must-use plugin, only in the preview, selects the block. It waits until the block is drawn: a selection made earlier is lost while the editor loads.
-- The button is made public in the Advanced View of the plugin's page. Until then only committers see it, as "Test Preview".
+- Public since 2026-12-25 (blueprint in SVN r3891528). It is turned on and off in the Advanced View of the plugin's page; when it is off, only committers see it, as "Test Preview".
 - To test a change: `https://playground.wordpress.net/#` followed by the URL-encoded JSON.
 
 ### Check with every new WordPress version: experimental APIs

@@ -13,7 +13,7 @@ Notes:
 
 Newest entries first. One per work session, brief.
 
-- 2026-12-25: Added the blueprint of the live preview for the WordPress.org page, tested on playground.wordpress.net. Pending: Nilo commits it to SVN and makes the button public.
+- 2026-12-25: Added the blueprint of the live preview for the WordPress.org page, tested on playground.wordpress.net. Nilo committed it to SVN (r3891528) and made the button public.
 - 2026-12-25: Released 1.0.0: SVN r3891427, committed by Nilo. The package that WordPress.org serves is identical to the git release.
 - 2026-12-25: Added the banner and the two screenshots of the WordPress.org page. The Facebook button uses the current official blue; the other colors were checked and are right.
 - 2026-12-25: Removed the bundled translations and measured the performance of 1.0.0: report in `docs/`.
