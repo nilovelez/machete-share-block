@@ -1,8 +1,8 @@
 # Status
 
-Version 0.1.1 is published in the WordPress.org SVN (r3890570, `tags/0.1.1`; git tag `v0.1.1`): https://wordpress.org/plugins/machete-share-block/. It is a cleanup release: LinkedIn link fixed for visitors without JavaScript, coding standards clean, production build, tested up to WordPress 7.2.
+Version 1.0.0 is published on WordPress.org (SVN r3891427, `tags/1.0.0`; git tag `v1.0.0`): https://wordpress.org/plugins/machete-share-block/. New in it: button colors, icon-only buttons, a sortable list of networks, and each block shares the right page or post.
 
-**Status:** active. Milestones 1 and 2 are done in `main`. Version 1.0.0 is prepared (version, readme, changelog) but not tagged or released. Next: the last tests, then the release.
+**Status:** inactive: released and working. Next: the integration with Machete, to be discussed with Nilo before starting.
 
 Notes:
 
@@ -13,6 +13,7 @@ Notes:
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-25: Released 1.0.0: SVN r3891427, committed by Nilo. The package that WordPress.org serves is identical to the git release.
 - 2026-12-25: Added the banner and the two screenshots of the WordPress.org page. The Facebook button uses the current official blue; the other colors were checked and are right.
 - 2026-12-25: Removed the bundled translations and measured the performance of 1.0.0: report in `docs/`.
 - 2026-12-25: Prepared 1.0.0: version, readme, changelog and descriptions. Not released. Plugin Check is clean. Checked that WordPress.org serves the 0.1.1 package, identical to the git release.

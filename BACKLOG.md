@@ -4,16 +4,11 @@ Pending work for Machete Social Share Block. The scope and the relationship with
 
 ## Phase 1: finish the plugin
 
-The goal is a finished, tested and polished block that stands on its own. Nilo decides which features go in.
+Released as 1.0.0 on 2026-12-25. The goal is a finished, tested and polished block that stands on its own. Nilo decides which features go in.
 
 To do:
 
 - More networks: Bluesky, Threads and Telegram have been suggested. Not now: Nilo will decide later which ones, if any. Each one needs a new icon, here and in Machete.
-
-To release 1.0.0 (version, readme and changelog are ready; it is not tagged or uploaded):
-
-- Nilo's last tests, and his approval.
-- Git tag `v1.0.0`, SVN `trunk/` and `tags/1.0.0`, and check the published package.
 
 Later:
 
