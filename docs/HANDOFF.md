@@ -59,6 +59,13 @@ If one of them disappears, the block fails in the editor. The front end is not a
 
 Reports go in `docs/`, one per measurement, with the version and the date in the name. The first one is [performance-1.0.0-2026-12-25.md](performance-1.0.0-2026-12-25.md): the block adds one request and about 3 KB compressed to a post.
 
+### Banner
+
+- `assets/banner-*.png` come from `assets-src/banner.html`, rendered with `assets-src/render-banner.mjs`. Nilo chose it on 2026-12-25.
+- The tone is the one of Machete: direct and cheeky, not corporate. The share symbol is a huge texture and not a logo, because WordPress.org shows the banner next to the icon, which is the same symbol.
+- "3 KB" comes from the performance report: check it if the block grows.
+- `assets-src/banner-ideas/` has other versions that Nilo liked and wants to reuse.
+
 ### Translations
 
 The plugin has no `languages/` folder and no code to load translations: WordPress.org delivers them.
