@@ -39,7 +39,9 @@ Check the WordPress Coding Standards:
 
 ```sh
 composer install
-composer lint
+composer lint       # PHP
+npm run lint:js     # JavaScript
+npm run lint:css    # CSS
 ```
 
 Build the release zip from committed files. Development files are left out through the `export-ignore` rules in `.gitattributes`:

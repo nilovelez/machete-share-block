@@ -11,6 +11,12 @@ To do:
 - Check the LinkedIn, X and Pinterest colors against their official brand kits.
 - More networks: Bluesky, Threads and Telegram have been suggested. Not now: Nilo will decide later which ones, if any. Each one needs a new icon, here and in Machete.
 
+To release 1.0.0 (version, readme and changelog are ready; it is not tagged or uploaded):
+
+- Nilo's last tests, and his approval.
+- Decide what to do with `languages/`: its files are from 0.1.0 and are in the release zip, although WordPress.org delivers the translations.
+- Git tag `v1.0.0`, SVN `trunk/` and `tags/1.0.0`, and check the published package.
+
 Directory page:
 
 - Design the plugin's own banner. `assets-src/banner-1544x500.png` is Machete's, kept as a reference for size and colors: don't copy it to `assets/`.
