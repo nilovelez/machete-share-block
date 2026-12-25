@@ -14,8 +14,11 @@ To do:
 To release 1.0.0 (version, readme and changelog are ready; it is not tagged or uploaded):
 
 - Nilo's last tests, and his approval.
-- Decide what to do with `languages/`: its files are from 0.1.0 and are in the release zip, although WordPress.org delivers the translations.
 - Git tag `v1.0.0`, SVN `trunk/` and `tags/1.0.0`, and check the published package.
+
+Later:
+
+- Performance test comparing this block with other social sharing plugins, on the same site and with the same posts and networks. The method is in [docs/performance-1.0.0-2026-12-25.md](docs/performance-1.0.0-2026-12-25.md).
 
 Directory page:
 

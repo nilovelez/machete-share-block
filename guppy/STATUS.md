@@ -13,6 +13,7 @@ Notes:
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-25: Removed the bundled translations and measured the performance of 1.0.0: report in `docs/`.
 - 2026-12-25: Prepared 1.0.0: version, readme, changelog and descriptions. Not released. Plugin Check is clean. Checked that WordPress.org serves the 0.1.1 package, identical to the git release.
 - 2026-12-25: The networks of a block are a list to add, remove and sort, instead of toggles. The old toggles are ignored. Tested on WordPress 7.2 and 6.6. Details in `docs/HANDOFF.md`.
 - 2026-12-25: Buttons can hide their text, and their colors can be the ones of each network or custom ones from the theme palette. Tested on WordPress 7.2 and 6.6. Fixed the JavaScript and CSS linter errors, and documented the experimental APIs to check with every WordPress version. Details in `docs/HANDOFF.md`.
