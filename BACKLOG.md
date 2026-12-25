@@ -20,10 +20,6 @@ Later:
 
 - Performance test comparing this block with other social sharing plugins, on the same site and with the same posts and networks. The method is in [docs/performance-1.0.0-2026-12-25.md](docs/performance-1.0.0-2026-12-25.md).
 
-Directory page:
-
-- Take the two screenshots that the readme describes: `assets/` has none.
-
 ## Phase 2: integration with Machete
 
 To be discussed with Nilo before starting: there are parts of this plan he does not agree with.
