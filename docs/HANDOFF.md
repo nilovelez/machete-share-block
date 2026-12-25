@@ -40,6 +40,15 @@ Decided by Nilo on 2026-12-24:
 - The release zip is built with `git archive`; `.gitattributes` keeps the development files out. `src/` is not in the zip: it is public in this repository.
 - The version is in `machete-share-block.php`, `readme.txt` (`Stable tag`), `src/block.json`, `package.json` and `package-lock.json`.
 
+### Live preview on WordPress.org
+
+`assets/blueprints/blueprint.json` is the blueprint of the preview button of the plugin's page. It goes to the SVN `assets/` folder like the images, so changing it doesn't need a new version. It installs the published plugin and opens the editor on a post with the block selected, so that people see its settings right away (Nilo's requirement).
+
+- The post has a fixed ID (`import_id`), the one in `landingPage`.
+- A small must-use plugin, only in the preview, selects the block. It waits until the block is drawn: a selection made earlier is lost while the editor loads.
+- The button is made public in the Advanced View of the plugin's page. Until then only committers see it, as "Test Preview".
+- To test a change: `https://playground.wordpress.net/#` followed by the URL-encoded JSON.
+
 ### Check with every new WordPress version: experimental APIs
 
 `src/edit.js` uses three experimental APIs of the block editor. WordPress can change or remove them in any version, so each new one has to be checked before raising "Tested up to". Nilo decided on 2026-12-25 to keep them.

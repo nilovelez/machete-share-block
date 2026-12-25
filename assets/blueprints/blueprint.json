@@ -1,0 +1,37 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Machete Social Share Block - live preview",
+		"author": "nilovelez",
+		"description": "Opens the editor with the Social Share Block selected and its settings visible."
+	},
+	"landingPage": "/wp-admin/post.php?post=1000&action=edit",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "login"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "machete-share-block"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/select-share-block.php",
+			"data": "<?php\n// Select the share block when the editor opens, so that its settings are visible.\nadd_action(\n\t'enqueue_block_editor_assets',\n\tfunction () {\n\t\t$script = <<<'JS'\n// Wait until the block is drawn: a selection made earlier is lost while the editor loads.\nconst timer = setInterval( function () {\n\tconst canvas = document.querySelector( 'iframe[name=\"editor-canvas\"]' );\n\tconst content = canvas ? canvas.contentDocument : document;\n\tconst block = content && content.querySelector( '[data-type=\"machete/machete-share-block\"]' );\n\tif ( block ) {\n\t\tclearInterval( timer );\n\t\twp.data.dispatch( 'core/block-editor' ).selectBlock( block.dataset.block );\n\t}\n}, 200 );\nJS;\n\t\twp_add_inline_script( 'wp-edit-post', $script );\n\t}\n);\n"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\n\n// A fixed ID, so that landingPage always finds the post.\nwp_insert_post(\n\tarray(\n\t\t'import_id'    => 1000,\n\t\t'post_title'   => 'Try the Social Share Block',\n\t\t'post_name'    => 'social-share-block',\n\t\t'post_status'  => 'publish',\n\t\t'post_author'  => 1,\n\t\t'post_content' => '<!-- wp:paragraph -->\n<p>This is the Social Share Block. It is already selected, and its settings are in the sidebar: choose the networks and their order, hide the text, or change the colors and the sizes.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:spacer {\"height\":\"40px\"} -->\n<div style=\"height:40px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n<!-- /wp:spacer -->\n\n<!-- wp:machete/machete-share-block /-->\n\n<!-- wp:paragraph -->\n<p>When you are done, save and view the post to see the buttons as your visitors would.</p>\n<!-- /wp:paragraph -->',\n\t)\n);\n\n// Don't open the welcome guide of the editor over the block.\nupdate_user_meta(\n\t1,\n\t$GLOBALS['wpdb']->get_blog_prefix() . 'persisted_preferences',\n\tarray(\n\t\t'core/edit-post' => array( 'welcomeGuide' => false ),\n\t\t'_modified'      => gmdate( 'c' ),\n\t)\n);\n"
+		}
+	]
+}
