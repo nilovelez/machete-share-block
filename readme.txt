@@ -66,6 +66,7 @@ No. All icons are inline SVGs and all styles are bundled with the block. There a
 * New: custom colors for the buttons, from the palette of your theme.
 * Fixed: inside a list of posts, each block shares its own post, and blocks in the header or the footer share the current page.
 * Fixed: titles with special characters are shared correctly.
+* Changed: the Facebook button uses the current official blue.
 * Requires WordPress 6.6 or later.
 
 = 0.1.1 =

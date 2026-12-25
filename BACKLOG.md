@@ -8,7 +8,6 @@ The goal is a finished, tested and polished block that stands on its own. Nilo d
 
 To do:
 
-- Check the LinkedIn, X and Pinterest colors against their official brand kits.
 - More networks: Bluesky, Threads and Telegram have been suggested. Not now: Nilo will decide later which ones, if any. Each one needs a new icon, here and in Machete.
 
 To release 1.0.0 (version, readme and changelog are ready; it is not tagged or uploaded):
@@ -19,10 +18,6 @@ To release 1.0.0 (version, readme and changelog are ready; it is not tagged or u
 Later:
 
 - Performance test comparing this block with other social sharing plugins, on the same site and with the same posts and networks. The method is in [docs/performance-1.0.0-2026-12-25.md](docs/performance-1.0.0-2026-12-25.md).
-
-Directory page:
-
-- Take the two screenshots that the readme describes: `assets/` has none.
 
 ## Phase 2: integration with Machete
 
