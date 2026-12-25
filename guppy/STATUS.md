@@ -2,7 +2,7 @@
 
 Version 0.1.1 is published in the WordPress.org SVN (r3890570, `tags/0.1.1`; git tag `v0.1.1`): https://wordpress.org/plugins/machete-share-block/. It is a cleanup release: LinkedIn link fixed for visitors without JavaScript, coding standards clean, production build, tested up to WordPress 7.2.
 
-**Status:** active. Milestone 1 of phase 1 (fixes) and the look and colors of the buttons are in `main`, not released. Choosing and sorting the networks, the last feature of milestone 2, is done in `development`. Next: Nilo reviews it, and then the release. Also pending: check that WordPress.org serves the 0.1.1 package and that it matches the git release.
+**Status:** active. Milestones 1 and 2 are done in `main`. Version 1.0.0 is prepared (version, readme, changelog) but not tagged or released. Next: the last tests, then the release. Also pending: check that WordPress.org serves the 0.1.1 package and that it matches the git release.
 
 Notes:
 
@@ -13,6 +13,7 @@ Notes:
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-25: Prepared 1.0.0: version, readme, changelog and descriptions. Not released.
 - 2026-12-25: The networks of a block are a list to add, remove and sort, instead of toggles. The old toggles are ignored. Tested on WordPress 7.2 and 6.6. Details in `docs/HANDOFF.md`.
 - 2026-12-25: Buttons can hide their text, and their colors can be the ones of each network or custom ones from the theme palette. Tested on WordPress 7.2 and 6.6. Fixed the JavaScript and CSS linter errors, and documented the experimental APIs to check with every WordPress version. Details in `docs/HANDOFF.md`.
 - 2026-12-24: Reviewed the project status, no code changes. The WordPress.org API already announces 0.1.1; the package itself has not been checked. Brought this file up to date with the decisions on milestone 2.
