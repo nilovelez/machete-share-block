@@ -8,7 +8,6 @@ The goal is a finished, tested and polished block that stands on its own. Nilo d
 
 To do:
 
-- Check the LinkedIn, X and Pinterest colors against their official brand kits.
 - More networks: Bluesky, Threads and Telegram have been suggested. Not now: Nilo will decide later which ones, if any. Each one needs a new icon, here and in Machete.
 
 To release 1.0.0 (version, readme and changelog are ready; it is not tagged or uploaded):

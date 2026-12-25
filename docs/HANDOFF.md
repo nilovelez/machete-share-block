@@ -30,7 +30,11 @@ Decided by Nilo on 2026-12-24:
   - Without a page being displayed (REST API, cron), it shares the post.
 - Links that share the page carry the URL template in `data-share-url`, and `src/view.js` rebuilds them with the canonical URL of the page (`link[rel="canonical"]`, then `og:url`, then the current address), which is how Yoast SEO and Rank Math canonical URLs are used. Links to a post of a loop don't have it and stay as the server printed them.
 - The networks are defined only in PHP (`get_networks()`). The editor gets them from an inline script, `window.macheteShareBlock`. To add one: `get_networks()` and its color in `src/style.scss`. It then shows up in "Add network", never by itself in existing blocks. To remove one, see "Choosing the networks, as built".
-- **Button colors are the official ones of each network** (Nilo's requirement), and only Nilo decides to change them. Found on 2026-12-24 in the downloads of Meta's Brand Resource Center: WhatsApp green `#25d366`, the one the plugin uses (https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/), and Facebook blue `#0866ff`, while the plugin uses `#1877f2` (https://www.meta.com/brand/resources/facebook/logo/). LinkedIn, X and Pinterest have not been checked yet.
+- **Button colors are the official ones of each network** (Nilo's requirement), and only Nilo decides to change them. All five were checked by 2026-12-25 against the files of each brand:
+  - Facebook `#0866ff` and WhatsApp `#25d366`: downloads of Meta's Brand Resource Center (https://www.meta.com/brand/resources/facebook/logo/ and https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/). Facebook was `#1877f2` until 0.1.1.
+  - LinkedIn `#0a66c2`: the logo in https://brand.linkedin.com/in-logo.
+  - Pinterest `#e60023`: the red logo in https://business.pinterest.com/en-gb/brand-guidelines/, a JPG that measures `#e60024`.
+  - X, black: the icon of x.com. Its brand page could not be opened.
 - The accessible name of the buttons ("Share on Facebook") is different from their visible text ("Share this") on purpose. Decided by Nilo: don't change it.
 - `build/` is committed. Run `npm run build` before committing a change in `src/`: `npm start` leaves a development build.
 - The release zip is built with `git archive`; `.gitattributes` keeps the development files out. `src/` is not in the zip: it is public in this repository.
