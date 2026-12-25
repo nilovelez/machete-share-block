@@ -9,7 +9,7 @@ State at the end of the session of 2026-12-25:
 - Work happens in `development`. Milestone 1 is finished and merged into `main`. WordPress.org has 0.1.1.
 - Milestone 2 is finished and merged into `main`, not released: the look and colors of the buttons, and choosing and sorting the networks. See "Milestone 2" below.
 - 1.0.0 is being prepared: version, readme and changelog are ready. It is not tagged or uploaded to WordPress.org: Nilo has some tests left. See `BACKLOG.md`.
-- Pending check, from 2026-12-25: that WordPress.org serves the 0.1.1 package and that it is identical to the release in git (tag `v0.1.1`). WordPress.org holds releases for 6 hours.
+- WordPress.org serves the 0.1.1 package, identical to the release in git (tag `v0.1.1`). Checked on 2026-12-25.
 
 ## Scope and relationship with Machete
 
