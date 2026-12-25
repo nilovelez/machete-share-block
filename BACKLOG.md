@@ -14,7 +14,6 @@ To do:
 To release 1.0.0 (version, readme and changelog are ready; it is not tagged or uploaded):
 
 - Nilo's last tests, and his approval.
-- Decide what to do with `languages/`: its files are from 0.1.0 and are in the release zip, although WordPress.org delivers the translations.
 - Git tag `v1.0.0`, SVN `trunk/` and `tags/1.0.0`, and check the published package.
 
 Directory page:
