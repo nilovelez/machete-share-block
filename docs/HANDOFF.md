@@ -6,10 +6,10 @@ What a new session needs to know to continue: how the project is set up, what ha
 
 State at the end of the session of 2026-12-25:
 
-- Work happens in `development`. Milestone 1 is finished and merged into `main`. WordPress.org has 0.1.1.
-- Milestone 2 is finished and merged into `main`, not released: the look and colors of the buttons, and choosing and sorting the networks. See "Milestone 2" below.
-- 1.0.0 is being prepared: version, readme and changelog are ready. It is not tagged or uploaded to WordPress.org: Nilo has some tests left. See `BACKLOG.md`.
-- WordPress.org serves the 0.1.1 package, identical to the release in git (tag `v0.1.1`). Checked on 2026-12-25.
+- 1.0.0 is published on WordPress.org (SVN r3891427, git tag `v1.0.0`). It includes milestones 1 and 2.
+- Work happens in `development`; `main` has the released version.
+- Nilo is going to use 1.0.0 on his own site: that is its first real use. He released it without the tests he had planned to do himself, because the plugin has very few installs.
+- Next: phase 2, the integration with Machete, which has to be discussed with Nilo first. See `BACKLOG.md`.
 
 ## Scope and relationship with Machete
 
@@ -143,3 +143,9 @@ Approved by Nilo on 2026-12-25.
 
 - Built as described in "Milestone 2". The notice "Enable at least one social network in the block settings." was removed with Nilo's approval: it could no longer be seen.
 - Tested on Playground in Chrome, on WordPress 7.2 with PHP 8.3 and WordPress 6.6 with PHP 7.4: add, remove and sort with the mouse and the keyboard, where the focus goes, save and reload, blocks with the old toggles, and lists that are empty, repeated, not valid or with unknown networks.
+
+### 2026-12-25: 1.0.0 released
+
+- Before the release: PHP, JavaScript and CSS linters clean, `build/` identical to a new build, and Plugin Check on the release package without errors.
+- Published in SVN r3891427, committed by Nilo in a terminal, with the banner and the screenshots. `languages/` is no longer in the package.
+- Checked afterwards: the WordPress.org API announces 1.0.0, the package it serves is identical to the one built from `v1.0.0`, and the images load.
