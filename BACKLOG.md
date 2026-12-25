@@ -16,6 +16,10 @@ To release 1.0.0 (version, readme and changelog are ready; it is not tagged or u
 - Nilo's last tests, and his approval.
 - Git tag `v1.0.0`, SVN `trunk/` and `tags/1.0.0`, and check the published package.
 
+Later:
+
+- Performance test comparing this block with other social sharing plugins, on the same site and with the same posts and networks. The method is in [docs/performance-1.0.0-2026-12-25.md](docs/performance-1.0.0-2026-12-25.md).
+
 Directory page:
 
 - Design the plugin's own banner. `assets-src/banner-1544x500.png` is Machete's, kept as a reference for size and colors: don't copy it to `assets/`.
