@@ -22,7 +22,6 @@ Later:
 
 Directory page:
 
-- Design the plugin's own banner. `assets-src/banner-1544x500.png` is Machete's, kept as a reference for size and colors: don't copy it to `assets/`.
 - Take the two screenshots that the readme describes: `assets/` has none.
 
 ## Phase 2: integration with Machete
