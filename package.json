@@ -12,8 +12,7 @@
         "lint:js": "wp-scripts lint-js",
         "packages-update": "wp-scripts packages-update",
         "plugin-zip": "wp-scripts plugin-zip",
-        "start": "wp-scripts start --blocks-manifest",
-        "translate": "wp i18n make-pot . languages/machete-share-block.pot --domain=machete-share-block --exclude=node_modules,build"
+        "start": "wp-scripts start --blocks-manifest"
     },
     "devDependencies": {
         "@wordpress/scripts": "^30.15.0"

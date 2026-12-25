@@ -55,6 +55,14 @@ How to check: open the editor on the new version, select the block, switch betwe
 
 If one of them disappears, the block fails in the editor. The front end is not affected: PHP prints the buttons.
 
+### Performance
+
+Reports go in `docs/`, one per measurement, with the version and the date in the name. The first one is [performance-1.0.0-2026-12-25.md](performance-1.0.0-2026-12-25.md): the block adds one request and about 3 KB compressed to a post.
+
+### Translations
+
+The plugin has no `languages/` folder and no code to load translations: WordPress.org delivers them.
+
 ## Milestone 2: features for 1.0
 
 Decided by Nilo on 2026-12-24:
