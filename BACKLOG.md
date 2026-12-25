@@ -11,6 +11,11 @@ To do:
 - Check the LinkedIn, X and Pinterest colors against their official brand kits.
 - More networks: Bluesky, Threads and Telegram have been suggested. Not now: Nilo will decide later which ones, if any. Each one needs a new icon, here and in Machete.
 
+For the next release:
+
+- Changelog: say that blocks with a network turned off show the five default networks again after the update, and have to be edited.
+- `readme.txt` still describes the toggles, in the features and in the first screenshot. So does the block description, "with toggleable networks", which is a translated string: ask Nilo before changing it.
+
 Directory page:
 
 - Design the plugin's own banner. `assets-src/banner-1544x500.png` is Machete's, kept as a reference for size and colors: don't copy it to `assets/`.

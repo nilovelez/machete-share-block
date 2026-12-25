@@ -7,7 +7,7 @@ What a new session needs to know to continue: how the project is set up, what ha
 State at the end of the session of 2026-12-25:
 
 - Work happens in `development`. Milestone 1 is finished and merged into `main`. WordPress.org has 0.1.1.
-- The first feature of milestone 2, the look and colors of the buttons, is done and merged into `main`, not released. Next is choosing and sorting the networks: Nilo wants to see a proposal first. See "Milestone 2" below.
+- Milestone 2 is finished in `development`, not released: the look and colors of the buttons (also in `main`) and choosing and sorting the networks. See "Milestone 2" below.
 - Pending check, from 2026-12-25: that WordPress.org serves the 0.1.1 package and that it is identical to the release in git (tag `v0.1.1`). WordPress.org holds releases for 6 hours.
 
 ## Scope and relationship with Machete
@@ -28,7 +28,7 @@ Decided by Nilo on 2026-12-24:
   - It can't be decided from the current post or the block context: on an archive, WordPress sets the global post to the first one of the list before printing the header. The class remembers the last query that set up a post (`the_post` action) and checks its `in_the_loop`.
   - Without a page being displayed (REST API, cron), it shares the post.
 - Links that share the page carry the URL template in `data-share-url`, and `src/view.js` rebuilds them with the canonical URL of the page (`link[rel="canonical"]`, then `og:url`, then the current address), which is how Yoast SEO and Rank Math canonical URLs are used. Links to a post of a loop don't have it and stay as the server printed them.
-- The networks are defined only in PHP (`get_networks()`). The editor gets them from an inline script, `window.macheteShareBlock`. To add one: `get_networks()`, its attribute in `src/block.json`, the attributes read in `src/edit.js` and its color in `src/style.scss`.
+- The networks are defined only in PHP (`get_networks()`). The editor gets them from an inline script, `window.macheteShareBlock`. To add one: `get_networks()` and its color in `src/style.scss`. It then shows up in "Add network", never by itself in existing blocks. To remove one, see "Choosing the networks, as built".
 - **Button colors are the official ones of each network** (Nilo's requirement), and only Nilo decides to change them. Found on 2026-12-24 in the downloads of Meta's Brand Resource Center: WhatsApp green `#25d366`, the one the plugin uses (https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/), and Facebook blue `#0866ff`, while the plugin uses `#1877f2` (https://www.meta.com/brand/resources/facebook/logo/). LinkedIn, X and Pinterest have not been checked yet.
 - The accessible name of the buttons ("Share on Facebook") is different from their visible text ("Share this") on purpose. Decided by Nilo: don't change it.
 - `build/` is committed. Run `npm run build` before committing a change in `src/`: `npm start` leaves a development build.
@@ -61,11 +61,11 @@ Decided by Nilo on 2026-12-24:
 - **Look of the buttons: in.** Icon and text, or only the icon. In the same place, the colors: the official one of each network, or one chosen for all the buttons.
   - The color control has to be the editor's own, obeying the theme's `theme.json`: only the theme's colors when the palette is closed, and the free color picker when it is allowed.
   - Nilo's idea for storing it: one attribute that takes a hexadecimal color or the name of a palette color, such as `primary`.
-- **Choosing the networks: in.** Instead of a toggle for each one, an interface to add, remove and sort them, saved as an ordered array. He wants to see a proposal first; it is not written yet. Published blocks store one boolean per network (`"pinterest":false`) and have to keep looking the same.
+- **Choosing the networks: in.** Instead of a toggle for each one, an interface to add, remove and sort them, saved as an ordered array.
 - **More networks: not now**, in the backlog.
 - **Email and copy link buttons: rejected.**
 
-Order: first the look and colors (done), then the networks.
+Order: first the look and colors, then the networks. Both are done.
 
 ### Look and colors, as built
 
@@ -78,6 +78,17 @@ Approved by Nilo on 2026-12-25. Everything is in the Appearance panel:
 - A color is stored as the name of a palette color or as a hexadecimal color. The name is printed as a CSS variable whose fallback is the initial color, for when the theme changes and does not have it.
 - The native Social Icons block was the reference. It has no choice between network and custom colors: it always shows both colors, empty by default.
 - The icons stay as the inline SVG of the plugin. WordPress has its own in `block_core_social_link_get_icon()`, identical in 6.6 and 7.2, but they are drawn smaller and would change published blocks. Nilo decided not to use them for now.
+
+### Choosing the networks, as built
+
+Approved by Nilo on 2026-12-25.
+
+- The "Social Networks" panel has the list of networks of the block, with buttons to move each one up or down and to remove it, and "Add network" with the missing ones. There is no drag and drop: WordPress has no sortable list component, and the buttons are needed for the keyboard anyway.
+- `networks` is an array of network keys, in order. Its default, in `src/block.json`, is the five original networks, and WordPress doesn't store an attribute that is equal to its default: **a block without a list shows the default networks**.
+- The last network can't be removed, so an empty list never has a meaning of its own: a list without any network the plugin knows is the same as no list.
+- **The default networks can lose one, but never get a new one.** Adding one would put a button nobody asked for in published blocks. To give new blocks other networks (for example, the ones chosen in Machete), store the list when the block is inserted.
+- **When a network closes or stops offering share links**, remove it from `get_networks()`, from the default in `src/block.json` and from `src/style.scss`, and release a version. Networks the plugin doesn't know are ignored, so the button disappears from every block, with or without a list of its own, without editing any page.
+- The old toggles (`"pinterest":false`) are ignored, with no compatibility code, because the plugin has very few installs. Blocks that had a network turned off show the five again after the update.
 
 ## History
 
@@ -107,3 +118,8 @@ Approved by Nilo on 2026-12-25. Everything is in the Appearance panel:
 
 - Built as described in "Milestone 2".
 - Tested on Playground in Chrome, on WordPress 7.2 with PHP 8.3 and WordPress 6.6 with PHP 7.4: blocks saved before the change, both color modes, open and closed palettes, custom hexadecimal colors, only one color stored, a palette color that the theme doesn't have, invalid values, the contrast warning, with and without text, save and reload.
+
+### 2026-12-25: choosing and sorting the networks
+
+- Built as described in "Milestone 2". The notice "Enable at least one social network in the block settings." was removed with Nilo's approval: it could no longer be seen.
+- Tested on Playground in Chrome, on WordPress 7.2 with PHP 8.3 and WordPress 6.6 with PHP 7.4: add, remove and sort with the mouse and the keyboard, where the focus goes, save and reload, blocks with the old toggles, and lists that are empty, repeated, not valid or with unknown networks.

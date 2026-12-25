@@ -73,6 +73,42 @@ class Machete_Share_Block {
 	}
 
 	/**
+	 * Returns the networks a block shows, in its order.
+	 *
+	 * Networks the plugin doesn't have are ignored, so one that closes disappears
+	 * from every block when it is removed from the plugin. If none is left, the
+	 * block shows the default ones.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @return array[] Networks, by key.
+	 */
+	private static function get_block_networks( $attributes ) {
+		$block_type = WP_Block_Type_Registry::get_instance()->get_registered( 'machete/machete-share-block' );
+		$default    = $block_type->attributes['networks']['default'];
+		$available  = self::get_networks();
+
+		// WordPress accepts a text as a list, if someone edits the block by hand.
+		$stored = $attributes['networks'] ?? array();
+		if ( ! is_array( $stored ) ) {
+			$stored = array();
+		}
+
+		foreach ( array( $stored, $default ) as $keys ) {
+			$networks = array();
+			foreach ( $keys as $key ) {
+				if ( isset( $available[ $key ] ) ) {
+					$networks[ $key ] = $available[ $key ];
+				}
+			}
+			if ( $networks ) {
+				return $networks;
+			}
+		}
+
+		return array();
+	}
+
+	/**
 	 * Passes the networks and the initial custom colors to the block editor script.
 	 */
 	public static function add_editor_data() {
@@ -293,11 +329,7 @@ class Machete_Share_Block {
 		$target = self::get_share_target();
 		$items  = '';
 
-		foreach ( self::get_networks() as $key => $network ) {
-			if ( empty( $attributes[ $key ] ) ) {
-				continue;
-			}
-
+		foreach ( self::get_block_networks( $attributes ) as $key => $network ) {
 			$href = str_replace(
 				array( '{url}', '{title}' ),
 				array( rawurlencode( $target['url'] ), rawurlencode( $target['title'] ) ),

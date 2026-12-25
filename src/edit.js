@@ -3,7 +3,8 @@
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-i18n/
  */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
+import { useEffect, useRef } from '@wordpress/element';
 
 /**
  * React hook that is used to mark the block wrapper element.
@@ -28,6 +29,9 @@ import {
 	Button,
 	ColorIndicator,
 	Dropdown,
+	DropdownMenu,
+	MenuGroup,
+	MenuItem,
 	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- The segmented control of the editor has no stable version.
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- Part of ToggleGroupControl.
@@ -41,6 +45,7 @@ import {
  * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
  */
 import './editor.scss';
+import metadata from './block.json';
 
 /**
  * The networks and the initial custom colors are defined in PHP
@@ -51,6 +56,190 @@ const INITIAL_COLORS = window.macheteShareBlock?.initialColors ?? {
 	background: '#000000',
 	text: '#ffffff',
 };
+
+const DEFAULT_NETWORKS = metadata.attributes.networks.default;
+
+/**
+ * Returns the networks of a list of keys, in its order and without the ones the
+ * plugin doesn't have.
+ *
+ * @param {string[]} keys Network keys.
+ * @return {Object[]} Networks.
+ */
+function findNetworks( keys ) {
+	return [ ...new Set( keys ) ]
+		.map( ( key ) => NETWORKS.find( ( network ) => network.key === key ) )
+		.filter( Boolean );
+}
+
+const chevronUpIcon = (
+	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+		<path d="M6.5 12.4L12 8l5.5 4.4-.9 1.2L12 10l-4.5 3.6-1-1.2z" />
+	</svg>
+);
+
+const chevronDownIcon = (
+	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+		<path d="M17.5 11.6L12 16l-5.5-4.4.9-1.2L12 14l4.5-3.6 1 1.2z" />
+	</svg>
+);
+
+const removeIcon = (
+	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+		<path d="M12 13.06l3.712 3.713 1.061-1.06L13.061 12l3.712-3.712-1.06-1.06L12 10.938 8.288 7.227l-1.061 1.06L10.939 12l-3.712 3.712 1.06 1.061L12 13.061z" />
+	</svg>
+);
+
+/**
+ * A button of a network in the list. When it can't be used it stays focusable:
+ * otherwise, moving a network to the end of the list would lose the focus.
+ *
+ * @param {Object}   props
+ * @param {Element}  props.icon       Icon.
+ * @param {string}   props.label      Accessible name.
+ * @param {boolean}  props.isDisabled Whether the button can't be used.
+ * @param {Function} props.onClick    Called on click, unless it is disabled.
+ * @return {Element} Element to render.
+ */
+function NetworkButton( { icon, label, isDisabled, onClick } ) {
+	return (
+		<Button
+			icon={ icon }
+			label={ label }
+			aria-disabled={ isDisabled }
+			onClick={ isDisabled ? undefined : onClick }
+		/>
+	);
+}
+
+/**
+ * The list of networks of the block, to add, remove and sort them.
+ *
+ * @param {Object}   props
+ * @param {Object[]} props.networks Networks of the block.
+ * @param {Function} props.onChange Receives the keys of the new list.
+ * @return {Element} Element to render.
+ */
+function NetworkList( { networks, onChange } ) {
+	const containerRef = useRef();
+	// Selector of the button to focus when the focused one disappears.
+	const nextFocusRef = useRef();
+
+	useEffect( () => {
+		if ( nextFocusRef.current ) {
+			containerRef.current.querySelector( nextFocusRef.current )?.focus();
+			nextFocusRef.current = undefined;
+		}
+	}, [ networks ] );
+
+	const keys = networks.map( ( network ) => network.key );
+	const missing = NETWORKS.filter(
+		( network ) => ! keys.includes( network.key )
+	);
+
+	const move = ( index, newIndex ) => {
+		const newKeys = [ ...keys ];
+		newKeys[ index ] = keys[ newIndex ];
+		newKeys[ newIndex ] = keys[ index ];
+		onChange( newKeys );
+	};
+
+	const remove = ( key ) => {
+		nextFocusRef.current = '.machete-share-block-networks__add button';
+		onChange( keys.filter( ( current ) => current !== key ) );
+	};
+
+	const add = ( key ) => {
+		if ( missing.length === 1 ) {
+			// The "Add network" button disappears.
+			nextFocusRef.current = 'li:last-child button';
+		}
+		onChange( [ ...keys, key ] );
+	};
+
+	return (
+		<div ref={ containerRef }>
+			<ul className="machete-share-block-networks">
+				{ networks.map( ( { key, label, icon }, index ) => (
+					<li key={ key }>
+						<span
+							className="machete-share-block-networks__icon"
+							dangerouslySetInnerHTML={ { __html: icon } }
+						/>
+						<span className="machete-share-block-networks__name">
+							{ label }
+						</span>
+						<NetworkButton
+							icon={ chevronUpIcon }
+							label={ sprintf(
+								/* translators: %s: social network name */
+								__( 'Move %s up', 'machete-share-block' ),
+								label
+							) }
+							isDisabled={ index === 0 }
+							onClick={ () => move( index, index - 1 ) }
+						/>
+						<NetworkButton
+							icon={ chevronDownIcon }
+							label={ sprintf(
+								/* translators: %s: social network name */
+								__( 'Move %s down', 'machete-share-block' ),
+								label
+							) }
+							isDisabled={ index === networks.length - 1 }
+							onClick={ () => move( index, index + 1 ) }
+						/>
+						<NetworkButton
+							icon={ removeIcon }
+							label={ sprintf(
+								/* translators: %s: social network name */
+								__( 'Remove %s', 'machete-share-block' ),
+								label
+							) }
+							isDisabled={ networks.length === 1 }
+							onClick={ () => remove( key ) }
+						/>
+					</li>
+				) ) }
+			</ul>
+			{ missing.length > 0 && (
+				<DropdownMenu
+					className="machete-share-block-networks__add"
+					icon={ null }
+					label={ __( 'Add network', 'machete-share-block' ) }
+					text={ __( 'Add network', 'machete-share-block' ) }
+					toggleProps={ {
+						variant: 'secondary',
+						showTooltip: false,
+						__next40pxDefaultSize: true,
+					} }
+				>
+					{ ( { onClose } ) => (
+						<MenuGroup>
+							{ missing.map( ( { key, label, icon } ) => (
+								<MenuItem
+									key={ key }
+									onClick={ () => {
+										add( key );
+										onClose();
+									} }
+								>
+									<span
+										className="machete-share-block-networks__icon"
+										dangerouslySetInnerHTML={ {
+											__html: icon,
+										} }
+									/>
+									{ label }
+								</MenuItem>
+							) ) }
+						</MenuGroup>
+					) }
+				</DropdownMenu>
+			) }
+		</div>
+	);
+}
 
 /**
  * A row that shows a color and opens the editor's color palette to change it.
@@ -111,11 +300,7 @@ function ColorRow( { label, value, onChange, palettes, disableCustomColors } ) {
  */
 export default function Edit( { attributes, setAttributes } ) {
 	const {
-		facebook,
-		x,
-		linkedin,
-		whatsapp,
-		pinterest,
+		networks,
 		iconSize,
 		spacing,
 		buttonPadding,
@@ -124,9 +309,11 @@ export default function Edit( { attributes, setAttributes } ) {
 		buttonTextColor,
 	} = attributes;
 
-	const networkState = { facebook, x, linkedin, whatsapp, pinterest };
-
-	const activeNetworks = NETWORKS.filter( ( n ) => networkState[ n.key ] );
+	// A list without any known network is the same as no list.
+	let activeNetworks = findNetworks( networks );
+	if ( activeNetworks.length === 0 ) {
+		activeNetworks = findNetworks( DEFAULT_NETWORKS );
+	}
 
 	const { colors: palettes, disableCustomColors } =
 		useMultipleOriginColorsAndGradients();
@@ -180,17 +367,12 @@ export default function Edit( { attributes, setAttributes } ) {
 					title={ __( 'Social Networks', 'machete-share-block' ) }
 					initialOpen={ true }
 				>
-					{ NETWORKS.map( ( network ) => (
-						<ToggleControl
-							key={ network.key }
-							__nextHasNoMarginBottom
-							label={ network.label }
-							checked={ !! networkState[ network.key ] }
-							onChange={ ( value ) =>
-								setAttributes( { [ network.key ]: value } )
-							}
-						/>
-					) ) }
+					<NetworkList
+						networks={ activeNetworks }
+						onChange={ ( value ) =>
+							setAttributes( { networks: value } )
+						}
+					/>
 				</PanelBody>
 				<PanelBody
 					title={ __( 'Appearance', 'machete-share-block' ) }
@@ -306,49 +488,39 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 			</InspectorControls>
 			<div { ...blockProps }>
-				{ activeNetworks.length === 0 && (
-					<p className="machete-share-block__empty">
-						{ __(
-							'Enable at least one social network in the block settings.',
-							'machete-share-block'
-						) }
-					</p>
-				) }
-				{ activeNetworks.length > 0 && (
-					<ul
-						className="machete-share-block__list"
-						style={ { gap: spacing + 'px' } }
-					>
-						{ activeNetworks.map( ( network ) => (
-							<li
-								key={ network.key }
-								className="machete-share-block__item"
+				<ul
+					className="machete-share-block__list"
+					style={ { gap: spacing + 'px' } }
+				>
+					{ activeNetworks.map( ( network ) => (
+						<li
+							key={ network.key }
+							className="machete-share-block__item"
+						>
+							<span
+								className={ `machete-share-block__button machete-share-block__button--${ network.key }` }
+								aria-label={ network.label }
+								style={ buttonStyle }
 							>
 								<span
-									className={ `machete-share-block__button machete-share-block__button--${ network.key }` }
-									aria-label={ network.label }
-									style={ buttonStyle }
-								>
-									<span
-										className="machete-share-block__icon"
-										style={ {
-											width: iconSize + 'px',
-											height: iconSize + 'px',
-										} }
-										dangerouslySetInnerHTML={ {
-											__html: network.icon,
-										} }
-									/>
-									{ showLabels && (
-										<span className="machete-share-block__label">
-											{ network.buttonLabel }
-										</span>
-									) }
-								</span>
-							</li>
-						) ) }
-					</ul>
-				) }
+									className="machete-share-block__icon"
+									style={ {
+										width: iconSize + 'px',
+										height: iconSize + 'px',
+									} }
+									dangerouslySetInnerHTML={ {
+										__html: network.icon,
+									} }
+								/>
+								{ showLabels && (
+									<span className="machete-share-block__label">
+										{ network.buttonLabel }
+									</span>
+								) }
+							</span>
+						</li>
+					) ) }
+				</ul>
 			</div>
 		</>
 	);
