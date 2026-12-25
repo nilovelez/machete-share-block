@@ -10,6 +10,12 @@ To do:
 
 - More networks: Bluesky, Threads and Telegram have been suggested. Not now: Nilo will decide later which ones, if any. Each one needs a new icon, here and in Machete.
 
+For the next version, whatever it is (not worth a release of its own):
+
+- Raise the minimum PHP version from 7.4 to 8.2, the same as Machete. The code doesn't need it: it is a maintenance decision.
+  - Change it in the header of `machete-share-block.php` and in `README.md`, add `Requires PHP: 8.2` to `readme.txt`, which doesn't have it, and mention it in the changelog.
+  - Test with WordPress 6.6 and PHP 8.2, the new minimum combination.
+
 Later:
 
 - Performance test comparing this block with other social sharing plugins, on the same site and with the same posts and networks. The method is in [docs/performance-1.0.0-2026-12-25.md](docs/performance-1.0.0-2026-12-25.md).
