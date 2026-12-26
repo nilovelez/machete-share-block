@@ -19,7 +19,6 @@ Later:
 It is ready in `development`: version, readme, changelog and tests. Not tagged or uploaded.
 
 - Nilo's review and approval.
-- Take the WordPress.org screenshots again: the buttons have another font.
 - Merge into `main`, git tag `v1.1.0`, SVN `trunk/`, `tags/1.1.0` and `assets/`, and check the published package.
 
 ## Phase 2: Machete

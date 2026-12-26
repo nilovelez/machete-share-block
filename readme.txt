@@ -64,7 +64,7 @@ No. All icons are inline SVGs and all styles are bundled with the block. There a
 = 1.1.0 =
 * Changed: the buttons use the system font instead of the font of your theme, and other theme styles, such as underlined links or uppercase text, no longer change them. They look the same on every theme.
 * Changed: the text of the buttons is 16px by default. You can still choose another size in the block settings.
-* Fixed: in some themes, such as Twenty Twenty-One, the button with the keyboard focus could not be read.
+* Fixed: the button with the keyboard focus is now easy to see on any background, and can be read in themes such as Twenty Twenty-One.
 * Requires PHP 8.2 or later.
 
 = 1.0.0 =

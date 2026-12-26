@@ -45,6 +45,7 @@ Decided by Nilo on 2026-12-26, for 1.1.0. The buttons use the system font, as in
 
 - `src/style.scss` sets every text property that a theme could change: font, weight, style, case, spacing, underline, shadows and borders. When a theme still changes something, add it there.
 - The network colors and the focus outline have longer selectors than the rest: Twenty Twenty-One changes the background of focused links with a very specific one.
+- The keyboard focus is a light ring and a dark one, 2px each, with the values of the [technique C40](https://www.w3.org/WAI/WCAG22/Techniques/css/C40) of the W3C, which is made for backgrounds that are not known. The default WordPress themes use a single 2px ring with a color of the theme, but the block doesn't know which one contrasts. It was white until 1.0.0, so it could not be seen on white.
 - The text is 16px by default. It is in a `:where()`, without specificity, so that the size of the block or of the site's styles replaces it. `fontSize` has no default in `block.json`.
 
 ### Live preview on WordPress.org
