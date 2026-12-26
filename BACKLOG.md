@@ -10,24 +10,21 @@ To do:
 
 - More networks: Bluesky, Threads and Telegram have been suggested. Not now: Nilo will decide later which ones, if any. Each one needs a new icon, here and in Machete.
 
-For the next version, whatever it is (not worth a release of its own):
+## Version 1.1.0: buttons that look the same on every theme
 
-- Raise the minimum PHP version from 7.4 to 8.2, the same as Machete. The code doesn't need it: it is a maintenance decision.
-  - Change it in the header of `machete-share-block.php` and in `README.md`, add `Requires PHP: 8.2` to `readme.txt`, which doesn't have it, and mention it in the changelog.
-  - Test with WordPress 6.6 and PHP 8.2, the new minimum combination.
+Agreed with Nilo on 2026-12-26. Mockup first, and wait for his approval.
+
+- System font instead of the theme's, with the same list of fonts as Machete.
+- Protect the buttons from the theme's styles: underline, shadows, borders, line height, weight, style, case and letter spacing. Custom colors keep working.
+- 16px by default instead of the theme's "medium" size. The size can still be changed to one of the theme's or a custom one.
+- Raise the minimum PHP version from 7.4 to 8.2, the same as Machete. The code doesn't need it: it is a maintenance decision. Change it in the header of `machete-share-block.php` and in `README.md`, and add `Requires PHP: 8.2` to `readme.txt`, which doesn't have it.
+- Test on themes with unusual fonts, blocks saved before the change, the editor and the front end, and WordPress 6.6 with PHP 8.2 and 7.2.
+- Say in the changelog that existing blocks change their font, and their size if nobody had chosen one.
 
 Later:
 
 - Performance test comparing this block with other social sharing plugins, on the same site and with the same posts and networks. The method is in [docs/performance-1.0.0-2026-12-25.md](docs/performance-1.0.0-2026-12-25.md).
 
-## Phase 2: integration with Machete
+## Phase 2: Machete
 
-To be discussed with Nilo before starting: there are parts of this plan he does not agree with.
-
-It involves both repositories (https://github.com/nilovelez/machete). Release this plugin first: it has to know how to step aside before Machete registers the same block.
-
-- This plugin: when Machete already provides the block, don't register it again, and say so on the Plugins screen.
-- Machete: include the compiled block in its Social module, with the same name and attributes and Machete's text domain.
-- Both: share the settings stored in the `machete_social_settings` option, used here as the initial values of new blocks. Machete calls `twitter` the network that the block calls `x`.
-- Machete: apply the same rule about what is shared (the page, or the post inside a loop) to its own sharing buttons.
-- Machete: cross-promotion. Tell users who only want the social share block that this independent plugin exists.
+All the work is in Machete, and its plan is in [its backlog](https://github.com/nilovelez/machete/blob/development/BACKLOG.md). Nothing to do in this plugin. It starts when the look of 1.1.0 is final.

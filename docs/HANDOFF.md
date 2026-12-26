@@ -9,17 +9,16 @@ State at the end of the session of 2026-12-25:
 - 1.0.0 is published on WordPress.org (SVN r3891427, git tag `v1.0.0`). It includes milestones 1 and 2.
 - Work happens in `development`; `main` has the released version.
 - Nilo is going to use 1.0.0 on his own site: that is its first real use. He released it without the tests he had planned to do himself, because the plugin has very few installs.
-- Next: phase 2, the integration with Machete, which has to be discussed with Nilo first. See `BACKLOG.md`.
+- Next: 1.1.0, so that the buttons look the same on every theme. Then, the changes in Machete. See `BACKLOG.md`.
 
 ## Scope and relationship with Machete
 
-Decided by Nilo on 2026-12-24:
+Decided by Nilo on 2026-12-26. It replaces the plan of 2026-12-24, in which Machete was going to include the block:
 
-- This repository is where the social share block is developed. Machete will include the block, compiled, in its Social module. The model is Gutenberg and WordPress: an optional plugin where the feature is developed.
-- This plugin is a small satellite of Machete, for people who only want the share block. It has the block and nothing else: no settings page, automatic insertion or shortcode. Those stay in Machete, the mature plugin with all the options.
-- Both plugins register the same block name and attributes, so blocks already inserted in posts keep working when a site changes from one plugin to the other.
-- When Machete provides the block, this plugin steps aside (it does not register it) instead of deactivating itself. If it deactivated itself, blocks would disappear on sites with an old Machete or with its Social module turned off, and it would not come back when Machete is removed.
-- Order: finish this plugin first, then the integration.
+- The two plugins are independent and can both be active. Machete's Social module adds simple buttons automatically (before or after the content, floating bar on mobile, shortcode). This plugin is the advanced option: a block placed by hand, with its own settings.
+- Neither plugin turns the other off, they share no settings, and Machete does not include the block. Machete will recommend this plugin in its modules panel.
+- This plugin has the block and nothing else: no settings page, automatic insertion or shortcode. Those stay in Machete.
+- The buttons of both have to look the same, because a site can have both. The block is the model that Machete copies.
 
 ## How the project works
 
