@@ -14,13 +14,6 @@ Later:
 
 - Performance test comparing this block with other social sharing plugins, on the same site and with the same posts and networks. The method is in [docs/performance-1.0.0-2026-12-25.md](docs/performance-1.0.0-2026-12-25.md).
 
-## To release 1.1.0
-
-It is ready in `development`: version, readme, changelog and tests. Not tagged or uploaded.
-
-- Nilo's review and approval.
-- Merge into `main`, git tag `v1.1.0`, SVN `trunk/`, `tags/1.1.0` and `assets/`, and check the published package.
-
 ## Phase 2: Machete
 
-All the work is in Machete, and its plan is in [its backlog](https://github.com/nilovelez/machete/blob/development/BACKLOG.md). Nothing to do in this plugin. It starts when the look of 1.1.0 is final.
+All the work is in Machete, and its plan is in [its backlog](https://github.com/nilovelez/machete/blob/development/BACKLOG.md). Nothing to do in this plugin. It can start: 1.1.0, whose look Machete copies, is published.

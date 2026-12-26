@@ -6,10 +6,9 @@ What a new session needs to know to continue: how the project is set up, what ha
 
 State at the end of the session of 2026-12-25:
 
-- 1.0.0 is published on WordPress.org (SVN r3891427, git tag `v1.0.0`). It includes milestones 1 and 2.
+- 1.1.0 is published on WordPress.org (SVN r3894017, git tag `v1.1.0`).
 - Work happens in `development`; `main` has the released version.
-- Nilo is going to use 1.0.0 on his own site: that is its first real use. He released it without the tests he had planned to do himself, because the plugin has very few installs.
-- 1.1.0 is ready in `development`, not released: the buttons look the same on every theme. After it, the changes in Machete. See `BACKLOG.md`.
+- Nothing pending here. Next are the changes in Machete, in its own backlog. See `BACKLOG.md`.
 
 ## Scope and relationship with Machete
 
@@ -172,3 +171,7 @@ Approved by Nilo on 2026-12-25.
 - Built as described in "The buttons look the same on every theme". The minimum PHP version is now 8.2, the same as Machete: a maintenance decision, the code doesn't need it.
 - Tested in Chrome on WordPress 7.2 with PHP 8.3 and WordPress 6.6 with PHP 8.2, with Twenty Twenty-Four, Twenty Twenty-One, Twenty Nineteen and Twenty Seventeen, and with styles written to break the buttons: same size and look in all of them, also with the mouse over and with the keyboard focus. Sizes from the theme, custom and from the site's styles, custom colors, and changing the size in the editor work.
 - The translatable strings are the same as in 1.0.0.
+
+### 2026-12-26: 1.1.0 released
+
+- Published in SVN r3894017, committed by Nilo in a terminal, with new screenshots. The package that WordPress.org serves is identical to the one built from `v1.1.0`, and Plugin Check has no errors.
