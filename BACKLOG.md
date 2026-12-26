@@ -8,6 +8,7 @@ Released as 1.0.0 on 2026-12-25. The goal is a finished, tested and polished blo
 
 To do:
 
+- Make the buttons 40 px high by default, not 32. Decided by Nilo on 2026-12-26: Machete's buttons are 40 px and keep that size, because far more sites have Machete than this plugin. Today the default is `buttonPadding` 8 around a 16 px icon; a new default also changes the published blocks that don't store their own.
 - More networks: Bluesky, Threads and Telegram have been suggested. Not now: Nilo will decide later which ones, if any. Each one needs a new icon, here and in Machete.
 
 Later:
@@ -16,4 +17,4 @@ Later:
 
 ## Phase 2: Machete
 
-All the work is in Machete, and its plan is in [its backlog](https://github.com/nilovelez/machete/blob/development/BACKLOG.md). Nothing to do in this plugin. It can start: 1.1.0, whose look Machete copies, is published.
+All the work is in Machete, and its plan is in [its backlog](https://github.com/nilovelez/machete/blob/development/BACKLOG.md). The only change in this plugin is the button size in Phase 1. It can start: 1.1.0, whose look Machete copies, is published.
