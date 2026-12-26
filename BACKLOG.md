@@ -14,7 +14,7 @@ To do:
 
 Later:
 
-- Performance test comparing this block with other social sharing plugins, on the same site and with the same posts and networks. The method is in [docs/performance-1.0.0-2026-12-25.md](docs/performance-1.0.0-2026-12-25.md). Include Machete's buttons, and run it after Machete 5.5 is published (asked by Nilo on 2026-12-27): what each plugin adds in requests, weight raw and compressed, JavaScript, fonts, images and third-party calls. Candidates: AddToAny, Sassy Social Share, Shariff Wrapper, Social Warfare and Scriptless Social Sharing; check on WordPress.org which are the most installed.
+- Performance test comparing this block with other social sharing plugins, on the same site and with the same posts and networks. The method is in [docs/performance-1.0.0-2026-12-25.md](docs/performance-1.0.0-2026-12-25.md). Include Machete's buttons, and run it after Machete 5.5 is published (asked by Nilo on 2026-12-27): what each plugin adds in requests, weight raw and compressed, JavaScript, fonts, images and third-party calls. Compare only with plugins that do the same, with minimal setup and no API calls (the difference with large suites would be absurd): Scriptless Social Sharing and, to be confirmed by Nilo, Genesis Simple Share. The result is also content: a comparison table for social media or an article.
 
 ## Phase 2: Machete
 
