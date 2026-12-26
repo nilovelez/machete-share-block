@@ -7,7 +7,7 @@ A WordPress block that lets visitors share your content on Facebook, X (Twitter)
 ## Requirements
 
 - WordPress 6.6 or later
-- PHP 7.4 or later
+- PHP 8.2 or later
 
 ## Development
 

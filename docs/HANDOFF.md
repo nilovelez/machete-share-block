@@ -9,7 +9,7 @@ State at the end of the session of 2026-12-25:
 - 1.0.0 is published on WordPress.org (SVN r3891427, git tag `v1.0.0`). It includes milestones 1 and 2.
 - Work happens in `development`; `main` has the released version.
 - Nilo is going to use 1.0.0 on his own site: that is its first real use. He released it without the tests he had planned to do himself, because the plugin has very few installs.
-- Next: 1.1.0, so that the buttons look the same on every theme. Then, the changes in Machete. See `BACKLOG.md`.
+- 1.1.0 is ready in `development`, not released: the buttons look the same on every theme. After it, the changes in Machete. See `BACKLOG.md`.
 
 ## Scope and relationship with Machete
 
@@ -38,6 +38,14 @@ Decided by Nilo on 2026-12-26. It replaces the plan of 2026-12-24, in which Mach
 - `build/` is committed. Run `npm run build` before committing a change in `src/`: `npm start` leaves a development build.
 - The release zip is built with `git archive`; `.gitattributes` keeps the development files out. `src/` is not in the zip: it is public in this repository.
 - The version is in `machete-share-block.php`, `readme.txt` (`Stable tag`), `src/block.json`, `package.json` and `package-lock.json`.
+
+### The buttons look the same on every theme
+
+Decided by Nilo on 2026-12-26, for 1.1.0. The buttons use the system font, as in Machete, so that they look like buttons (and like Machete's) even if the theme has an unusual font.
+
+- `src/style.scss` sets every text property that a theme could change: font, weight, style, case, spacing, underline, shadows and borders. When a theme still changes something, add it there.
+- The network colors and the focus outline have longer selectors than the rest: Twenty Twenty-One changes the background of focused links with a very specific one.
+- The text is 16px by default. It is in a `:where()`, without specificity, so that the size of the block or of the site's styles replaces it. `fontSize` has no default in `block.json`.
 
 ### Live preview on WordPress.org
 
@@ -157,3 +165,9 @@ Approved by Nilo on 2026-12-25.
 - Before the release: PHP, JavaScript and CSS linters clean, `build/` identical to a new build, and Plugin Check on the release package without errors.
 - Published in SVN r3891427, committed by Nilo in a terminal, with the banner and the screenshots. `languages/` is no longer in the package.
 - Checked afterwards: the WordPress.org API announces 1.0.0, the package it serves is identical to the one built from `v1.0.0`, and the images load.
+
+### 2026-12-26: 1.1.0 prepared
+
+- Built as described in "The buttons look the same on every theme". The minimum PHP version is now 8.2, the same as Machete: a maintenance decision, the code doesn't need it.
+- Tested in Chrome on WordPress 7.2 with PHP 8.3 and WordPress 6.6 with PHP 8.2, with Twenty Twenty-Four, Twenty Twenty-One, Twenty Nineteen and Twenty Seventeen, and with styles written to break the buttons: same size and look in all of them, also with the mouse over and with the keyboard focus. Sizes from the theme, custom and from the site's styles, custom colors, and changing the size in the editor work.
+- The translatable strings are the same as in 1.0.0.

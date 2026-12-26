@@ -4,7 +4,8 @@
 Contributors:      nilovelez
 Tags:              block, social, share, sharing, social-media
 Tested up to:      7.2
-Stable tag:        1.0.0
+Requires PHP:      8.2
+Stable tag:        1.1.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 A beautiful social share block that lets visitors share your content on Facebook, X (Twitter), LinkedIn, WhatsApp, and Pinterest.
@@ -60,6 +61,12 @@ No. All icons are inline SVGs and all styles are bundled with the block. There a
 
 == Changelog ==
 
+= 1.1.0 =
+* Changed: the buttons use the system font instead of the font of your theme, and other theme styles, such as underlined links or uppercase text, no longer change them. They look the same on every theme.
+* Changed: the text of the buttons is 16px by default. You can still choose another size in the block settings.
+* Fixed: in some themes, such as Twenty Twenty-One, the button with the keyboard focus could not be read.
+* Requires PHP 8.2 or later.
+
 = 1.0.0 =
 * New: choose the networks of each block and sort them in a list. If you had turned off a network in a block, all five are shown again after updating: edit the block to remove it.
 * New: option to show only the icons, without text.
@@ -78,6 +85,9 @@ No. All icons are inline SVGs and all styles are bundled with the block. There a
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+The buttons of your existing blocks change to the system font, at 16px if you had not chosen a size. Requires PHP 8.2.
 
 = 1.0.0 =
 If you had turned off a network in a block, all five are shown again: edit the block to remove it. Requires WordPress 6.6.
