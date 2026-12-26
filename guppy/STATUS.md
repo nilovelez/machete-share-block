@@ -2,7 +2,7 @@
 
 Version 1.0.0 is published on WordPress.org (SVN r3891427, `tags/1.0.0`; git tag `v1.0.0`): https://wordpress.org/plugins/machete-share-block/. New in it: button colors, icon-only buttons, a sortable list of networks, and each block shares the right page or post.
 
-**Status:** inactive: released and working. Next: the integration with Machete, to be discussed with Nilo before starting.
+**Status:** active. 1.1.0 is ready in `development`, not released. Next: Nilo's review, the release, and then the changes in Machete, which are in its own backlog.
 
 Notes:
 
@@ -13,6 +13,7 @@ Notes:
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-26: Prepared 1.1.0: system font, 16px by default, styles protected from the theme, and PHP 8.2 as the minimum. Decided with Nilo that this plugin and Machete stay independent. Details in `docs/HANDOFF.md`.
 - 2026-12-25: Added the blueprint of the live preview for the WordPress.org page, tested on playground.wordpress.net. Nilo committed it to SVN (r3891528) and made the button public.
 - 2026-12-25: Released 1.0.0: SVN r3891427, committed by Nilo. The package that WordPress.org serves is identical to the git release.
 - 2026-12-25: Added the banner and the two screenshots of the WordPress.org page. The Facebook button uses the current official blue; the other colors were checked and are right.
