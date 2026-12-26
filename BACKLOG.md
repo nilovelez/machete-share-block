@@ -10,6 +10,7 @@ To do:
 
 - Change the default button padding (`buttonPadding`) from 8 to 12, so that the block's buttons are identical to Machete's: 40 px high, with 12 px on the sides. Decided by Nilo on 2026-12-26 after comparing both: Machete keeps its size, because far more sites have Machete than this plugin. A new default also changes the published blocks that don't store their own.
 - Put X before Facebook in the default networks (`networks` in `src/block.json`, and `get_networks()`): X, Facebook, LinkedIn, WhatsApp, Pinterest, the order of Machete. Decided by Nilo on 2026-12-26: X is used much more than Facebook. It also reorders the published blocks that don't store their own list.
+- Leave three things out of the buttons, as Machete 5.5 does (decided by Nilo on 2026-12-27): `noreferrer` in `rel` (`noopener` is enough), the `data-network` attribute (check that `view.js` and the styles don't use it) and the `xmlns` of the inline SVG icons, which HTML doesn't need. Keep what names the buttons for the visitor.
 - More networks: Bluesky, Threads and Telegram have been suggested. Not now: Nilo will decide later which ones, if any. Each one needs a new icon, here and in Machete.
 
 Later:

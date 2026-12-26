@@ -8,7 +8,7 @@ The block of this repository was not measured here: see [performance-1.0.0-2026-
 
 ## Summary
 
-- **Machete and Scriptless are practically tied:** about 3 KB compressed and one request (the stylesheet), no JavaScript, fonts or images. Machete is smaller uncompressed; Scriptless is 61 bytes smaller compressed.
+- **Machete and Scriptless are tied compressed:** about 2.9 KB and one request (the stylesheet), no JavaScript, fonts or images. The 4 bytes between them are less than the difference between two runs of the same plugin. Uncompressed, Machete is 20% smaller.
 - **mowomo's buttons don't work on a theme that doesn't load jQuery,** such as the default block theme: clicking does nothing and the console says `jQuery is not defined`. The plugin needs jQuery but doesn't enqueue it. Where a theme does load it, they work.
 - **mowomo's buttons can't be reached with the keyboard:** they are links without `href`.
 - **mowomo also loads on pages without buttons** (its stylesheet and its script); the other two load nothing there.
@@ -20,8 +20,8 @@ Bytes; KB are 1,000 bytes. Difference with the same post without any sharing plu
 | | Machete | Scriptless | mowomo |
 |---|---|---|---|
 | Requests | +1 | +1 | +1 |
-| Uncompressed | 7,992 B | 9,440 B | 9,483 B |
-| Gzip | 2,982 B | 2,921 B | 3,370 B |
+| Uncompressed | 7,594 B | 9,440 B | 9,483 B |
+| Gzip | 2,924 B | 2,920 B | 3,370 B |
 | JavaScript files | 0 | 0 | 0 (inline script) |
 | CSS files | 1 | 1 | 1 |
 | Fonts and images | 0 | 0 | 0 (icon font inside the CSS) |
