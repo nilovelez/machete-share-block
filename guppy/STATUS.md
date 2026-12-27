@@ -13,6 +13,7 @@ Notes:
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-27: Set the MIME type of the two PNG icons in SVN to `image/png` (r3895871, committed by Nilo). Nothing pending here until Machete 5.5 is published.
 - 2026-12-27: Released 1.2.0: SVN r3895079, committed by Nilo. The package that WordPress.org serves is identical to the git release.
 - 2026-12-27: Prepared 1.2.0: "Show text" with three options, buttons 40px high, X first, icons of the same size and lighter HTML, to match Machete 5.5. Details in `docs/HANDOFF.md`.
 - 2026-12-26: Released 1.1.0: SVN r3894017, committed by Nilo. The package that WordPress.org serves is identical to the git release.
