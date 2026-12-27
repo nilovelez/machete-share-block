@@ -45,6 +45,7 @@ Decided by Nilo on 2026-12-26, for 1.1.0. The buttons use the system font, as in
 - `src/style.scss` sets every text property that a theme could change: font, weight, style, case, spacing, underline, shadows and borders. When a theme still changes something, add it there.
 - The network colors and the focus outline have longer selectors than the rest: Twenty Twenty-One changes the background of focused links with a very specific one.
 - The keyboard focus is a light ring and a dark one, 2px each, with the values of the [technique C40](https://www.w3.org/WAI/WCAG22/Techniques/css/C40) of the W3C, which is made for backgrounds that are not known. The default WordPress themes use a single 2px ring with a color of the theme, but the block doesn't know which one contrasts. It was white until 1.0.0, so it could not be seen on white.
+- The buttons are 40px high by default (`buttonPadding` 12), the size of Machete's. Decided by Nilo on 2026-12-26, for 1.2.0: far more sites have Machete than this plugin. The drawings of the X and Facebook icons have a margin inside their box, so their `viewBox` is smaller than 24 × 24: it makes them as wide as the others.
 - The text is 16px by default. It is in a `:where()`, without specificity, so that the size of the block or of the site's styles replaces it. `fontSize` has no default in `block.json`.
 
 ### Live preview on WordPress.org
@@ -63,12 +64,12 @@ Decided by Nilo on 2026-12-26, for 1.1.0. The buttons use the system font, as in
 | API | Package | Used for |
 |---|---|---|
 | `__experimentalUseMultipleOriginColorsAndGradients` | `@wordpress/block-editor` | The palettes the theme allows, with their names |
-| `__experimentalToggleGroupControl` | `@wordpress/components` | The "Network colors" / "Custom" control |
-| `__experimentalToggleGroupControlOption` | `@wordpress/components` | Each option of that control |
+| `__experimentalToggleGroupControl` | `@wordpress/components` | The "Show text" and "Button colors" controls |
+| `__experimentalToggleGroupControlOption` | `@wordpress/components` | Each option of those controls |
 
-Last checked: WordPress 7.2 (and 6.6, the minimum), on 2026-12-25.
+Last checked: WordPress 7.2 (and 6.6, the minimum), on 2026-12-27.
 
-How to check: open the editor on the new version, select the block, switch between "Network colors" and "Custom", open both palettes, and look for errors and deprecation notices in the browser console.
+How to check: open the editor on the new version, select the block, switch between the options of "Show text" and of "Button colors", open both palettes, and look for errors and deprecation notices in the browser console.
 
 - **If they become stable:** change the code to the stable names. If those don't exist in the minimum WordPress version of the plugin, either raise it or keep the experimental name as a fallback.
 - **If they are removed:** rewrite the controls. The stable options today are `useSettings` for the palettes (the groups and their names would be ours) and `RadioControl` for the choice of colors (it looks different).
@@ -107,7 +108,7 @@ Order: first the look and colors, then the networks. Both are done.
 
 Approved by Nilo on 2026-12-25. Everything is in the Appearance panel:
 
-- "Show text" (`showLabels`, true by default). Without text, the label is not printed; the links keep their accessible name.
+- "Show text": "Always", "Desktop" (the default since 1.2.0) or "Never". Two attributes store it: `showLabels` (true by default) and `showLabelsOnMobile` (false by default), so blocks saved before 1.2.0 need no migration. With "Never" the label is not printed; with "Desktop" it is hidden with CSS below 600px, the width at which the Navigation block shows its mobile menu (chosen by Nilo). The links always keep their accessible name.
 - "Button colors": "Network colors" or "Custom". Only "Custom" shows the two colors, "Background" (`buttonColor`) and "Text and icon" (`buttonTextColor`). The second one keeps its name when the text is hidden: the color applies to the text too if it is shown later.
 - There is no attribute for the mode: **without any color stored, the block uses the network colors; with either of them, the colors are custom**. Choosing "Custom" stores both initial colors, and "Network colors" deletes them. That is why the palettes have no "Clear" button.
 - The initial colors are those of the Button block in the active theme (`get_initial_colors()`): the styles of `core/button`, then the ones of the `button` element, for which WordPress has its own default. Black and white if one of them can't be used. They are not fixed names because each theme uses different ones (`contrast` and `base` in Twenty Twenty-Five, `primary` and `background` in Twenty Twenty-Two).
@@ -120,7 +121,7 @@ Approved by Nilo on 2026-12-25. Everything is in the Appearance panel:
 Approved by Nilo on 2026-12-25.
 
 - The "Social Networks" panel has the list of networks of the block, with buttons to move each one up or down and to remove it, and "Add network" with the missing ones. There is no drag and drop: WordPress has no sortable list component, and the buttons are needed for the keyboard anyway.
-- `networks` is an array of network keys, in order. Its default, in `src/block.json`, is the five original networks, and WordPress doesn't store an attribute that is equal to its default: **a block without a list shows the default networks**.
+- `networks` is an array of network keys, in order. Its default, in `src/block.json`, is the five original networks, with X first since 1.2.0 as in Machete, and WordPress doesn't store an attribute that is equal to its default: **a block without a list shows the default networks**.
 - The last network can't be removed, so an empty list never has a meaning of its own: a list without any network the plugin knows is the same as no list.
 - **The default networks can lose one, but never get a new one.** Adding one would put a button nobody asked for in published blocks. To give new blocks other networks (for example, the ones chosen in Machete), store the list when the block is inserted.
 - **When a network closes or stops offering share links**, remove it from `get_networks()`, from the default in `src/block.json` and from `src/style.scss`, and release a version. Networks the plugin doesn't know are ignored, so the button disappears from every block, with or without a list of its own, without editing any page.
@@ -175,3 +176,10 @@ Approved by Nilo on 2026-12-25.
 ### 2026-12-26: 1.1.0 released
 
 - Published in SVN r3894017, committed by Nilo in a terminal, with new screenshots. The package that WordPress.org serves is identical to the one built from `v1.1.0`, and Plugin Check has no errors.
+
+### 2026-12-27: 1.2.0 prepared
+
+- Buttons 40px high, X first, "Show text" with three options, X and Facebook icons as wide as the others, and three things less in the HTML, as Machete 5.5 does: `noreferrer`, `data-network` and the `xmlns` of the icons. WordPress stopped adding `noreferrer` to the links that open in a new tab in 7.1 (checked in its code: 7.0 has it).
+- WordPress doesn't store the attributes equal to their default, so the new defaults also change the published blocks that had not changed them. Nilo knows and accepts it.
+- Tested in Chrome on WordPress 7.2 with PHP 8.3 and WordPress 6.6 with PHP 8.2, with Machete 5.5 (unreleased) active: blocks with and without their own settings, widths from 360 to 1300px, the editor and its mobile preview with the mouse and the keyboard, links with and without JavaScript and in loops. With the five networks, the buttons had the same size, colors, icons and order as Machete's; the later changes of the icons are noted in its backlog.
+- Six new strings; none of 1.1.0 changed or removed.

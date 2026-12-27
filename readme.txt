@@ -5,7 +5,7 @@ Contributors:      nilovelez
 Tags:              block, social, share, sharing, social-media
 Tested up to:      7.2
 Requires PHP:      8.2
-Stable tag:        1.1.0
+Stable tag:        1.2.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 A beautiful social share block that lets visitors share your content on Facebook, X (Twitter), LinkedIn, WhatsApp, and Pinterest.
@@ -61,6 +61,13 @@ No. All icons are inline SVGs and all styles are bundled with the block. There a
 
 == Changelog ==
 
+= 1.2.0 =
+* New: choose when to show the text of the buttons: always, only on desktop, or never. By default, mobile screens now show only the icons, so that the buttons fit in one row.
+* Changed: the buttons are larger by default, 40px high, so they are easier to tap. Blocks with their own button padding don't change.
+* Changed: X is now the first network by default, before Facebook. Blocks with their own list of networks don't change.
+* Changed: lighter HTML. The share links no longer use "noreferrer", the same as the links WordPress adds since version 7.1.
+* Fixed: the X and Facebook icons were slightly smaller than the others.
+
 = 1.1.0 =
 * Changed: the buttons use the system font, and theme styles such as underlined links or uppercase text no longer affect them, so they look the same across themes.
 * Changed: the text of the buttons is 16px by default. You can still choose another size in the block settings.
@@ -85,6 +92,9 @@ No. All icons are inline SVGs and all styles are bundled with the block. There a
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Your existing blocks change: on mobile, only the icons are shown (you can change it in the block), and by default the buttons are larger and X goes first.
 
 = 1.1.0 =
 The buttons of your existing blocks change to the system font, at 16px if you had not chosen a size. Requires PHP 8.2.
