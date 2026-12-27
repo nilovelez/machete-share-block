@@ -362,6 +362,12 @@ class Machete_Share_Block {
 			return '';
 		}
 
-		return '<div ' . get_block_wrapper_attributes() . '><ul class="machete-share-block__list" style="gap:' . esc_attr( $spacing ) . 'px;">' . $items . '</ul></div>';
+		// The text is hidden with CSS, because the same page can be cached for every device.
+		$wrapper_attributes = array();
+		if ( $show_labels && empty( $attributes['showLabelsOnMobile'] ) ) {
+			$wrapper_attributes['class'] = 'machete-share-block--mobile-icons';
+		}
+
+		return '<div ' . get_block_wrapper_attributes( $wrapper_attributes ) . '><ul class="machete-share-block__list" style="gap:' . esc_attr( $spacing ) . 'px;">' . $items . '</ul></div>';
 	}
 }

@@ -51,6 +51,10 @@
       "type": "boolean",
       "default": true
     },
+    "showLabelsOnMobile": {
+      "type": "boolean",
+      "default": false
+    },
     "buttonColor": {
       "type": "string"
     },

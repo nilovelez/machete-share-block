@@ -129,4 +129,12 @@
 		white-space: nowrap;
 		font-size: inherit;
 	}
+
+	/* The same width at which the Navigation block shows its mobile menu. */
+	@media (max-width: 599px) {
+
+		&.machete-share-block--mobile-icons .machete-share-block__label {
+			display: none;
+		}
+	}
 }
