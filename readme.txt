@@ -22,7 +22,7 @@ Social Share Block adds a customizable row of social sharing buttons to any post
 * Inline SVG icons for crisp rendering at any size — no external icon fonts required.
 * Adjustable icon size (16–64 px), button spacing (0–40 px), and button padding (0–40 px) via the block inspector.
 * Automatic canonical URL detection: uses Yoast SEO or Rank Math canonical meta when available, falling back to the WordPress permalink.
-* All share links open in a new window with `rel="nofollow noopener noreferrer"` for security.
+* All share links open in a new window with `rel="nofollow noopener"` for security.
 * Works everywhere: posts, pages, and Full Site Editor templates or template parts. Inside a list of posts, each block shares its own post.
 * Live preview in the editor so you see exactly what visitors will see.
 

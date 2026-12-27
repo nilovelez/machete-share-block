@@ -11,7 +11,7 @@
 		"attributes": {
 			"iconSize": 16,
 			"spacing": 8,
-			"buttonPadding": 8
+			"buttonPadding": 12
 		}
 	},
 	"supports": {
@@ -39,7 +39,7 @@
 			"items": {
 				"type": "string"
 			},
-			"default": [ "facebook", "x", "linkedin", "whatsapp", "pinterest" ]
+			"default": [ "x", "facebook", "linkedin", "whatsapp", "pinterest" ]
 		},
 		"showLabels": {
 			"type": "boolean",
@@ -61,7 +61,7 @@
 		},
 		"buttonPadding": {
 			"type": "number",
-			"default": 8
+			"default": 12
 		}
 	},
 	"textdomain": "machete-share-block",
