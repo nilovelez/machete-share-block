@@ -23,7 +23,6 @@ import {
 
 import {
 	PanelBody,
-	ToggleControl,
 	RangeControl,
 	BaseControl,
 	Button,
@@ -305,6 +304,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		spacing,
 		buttonPadding,
 		showLabels,
+		showLabelsOnMobile,
 		buttonColor,
 		buttonTextColor,
 	} = attributes;
@@ -350,6 +350,26 @@ export default function Edit( { attributes, setAttributes } ) {
 		} );
 	};
 
+	// When the text of the buttons is shown, from the two attributes that store it.
+	let textMode = 'desktop';
+	let textModeHelp = __(
+		'Icon and text. On mobile, only the icon.',
+		'machete-share-block'
+	);
+	if ( ! showLabels ) {
+		textMode = 'never';
+		textModeHelp = __(
+			'Only the icon on every screen.',
+			'machete-share-block'
+		);
+	} else if ( showLabelsOnMobile ) {
+		textMode = 'always';
+		textModeHelp = __(
+			'Icon and text on every screen.',
+			'machete-share-block'
+		);
+	}
+
 	const buttonStyle = { padding: buttonPadding + 'px' };
 	if ( hasCustomColors ) {
 		buttonStyle.backgroundColor = backgroundValue;
@@ -357,7 +377,10 @@ export default function Edit( { attributes, setAttributes } ) {
 	}
 
 	const blockProps = useBlockProps( {
-		className: 'wp-machete-share-block',
+		className:
+			textMode === 'desktop'
+				? 'wp-machete-share-block machete-share-block--mobile-icons'
+				: 'wp-machete-share-block',
 	} );
 
 	return (
@@ -378,14 +401,33 @@ export default function Edit( { attributes, setAttributes } ) {
 					title={ __( 'Appearance', 'machete-share-block' ) }
 					initialOpen={ true }
 				>
-					<ToggleControl
+					<ToggleGroupControl
+						__next40pxDefaultSize
 						__nextHasNoMarginBottom
+						isBlock
 						label={ __( 'Show text', 'machete-share-block' ) }
-						checked={ showLabels }
-						onChange={ ( value ) =>
-							setAttributes( { showLabels: value } )
+						help={ textModeHelp }
+						value={ textMode }
+						onChange={ ( mode ) =>
+							setAttributes( {
+								showLabels: mode !== 'never',
+								showLabelsOnMobile: mode === 'always',
+							} )
 						}
-					/>
+					>
+						<ToggleGroupControlOption
+							value="always"
+							label={ __( 'Always', 'machete-share-block' ) }
+						/>
+						<ToggleGroupControlOption
+							value="desktop"
+							label={ __( 'Desktop', 'machete-share-block' ) }
+						/>
+						<ToggleGroupControlOption
+							value="never"
+							label={ __( 'Never', 'machete-share-block' ) }
+						/>
+					</ToggleGroupControl>
 					<BaseControl
 						__nextHasNoMarginBottom
 						className="machete-share-block-colors"

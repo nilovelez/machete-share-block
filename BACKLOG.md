@@ -12,8 +12,8 @@ To do:
 
 Later:
 
-- Performance test comparing this block with other social sharing plugins, on the same site and with the same posts and networks. The method is in [docs/performance-1.0.0-2026-12-25.md](docs/performance-1.0.0-2026-12-25.md).
+- Performance test comparing this block with [Scriptless Social Sharing](https://wordpress.org/plugins/scriptless-social-sharing/) and [mowomo Social Share](https://wordpress.org/plugins/mowomo-redes-sociales/), on the same site and posts. Machete's buttons were already compared with them on 2026-12-27: [report](docs/performance-sharing-plugins-2026-12-27.md), also material for social media or an article.
 
 ## Phase 2: Machete
 
-All the work is in Machete, and its plan is in [its backlog](https://github.com/nilovelez/machete/blob/development/BACKLOG.md). Nothing to do in this plugin. It can start: 1.1.0, whose look Machete copies, is published.
+All the work is in Machete, and its plan is in [its backlog](https://github.com/nilovelez/machete/blob/development/BACKLOG.md). The changes it needed in this plugin are in 1.2.0.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Machete Social Share Block
  * Description:       A social sharing block with sortable networks, inline SVG icons, and automatic canonical URL detection.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Author:            Nilo Vélez
