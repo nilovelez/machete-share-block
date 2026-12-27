@@ -4,9 +4,9 @@ What a new session needs to know to continue: how the project is set up, what ha
 
 ## Start here
 
-State at the end of the session of 2026-12-25:
+State at the end of the session of 2026-12-27:
 
-- 1.1.0 is published on WordPress.org (SVN r3894017, git tag `v1.1.0`).
+- 1.2.0 is published on WordPress.org (SVN r3895079, git tag `v1.2.0`).
 - Work happens in `development`; `main` has the released version.
 - Nothing pending here. Next are the changes in Machete, in its own backlog. See `BACKLOG.md`.
 
@@ -183,3 +183,7 @@ Approved by Nilo on 2026-12-25.
 - WordPress doesn't store the attributes equal to their default, so the new defaults also change the published blocks that had not changed them. Nilo knows and accepts it.
 - Tested in Chrome on WordPress 7.2 with PHP 8.3 and WordPress 6.6 with PHP 8.2, with Machete 5.5 (unreleased) active: blocks with and without their own settings, widths from 360 to 1300px, the editor and its mobile preview with the mouse and the keyboard, links with and without JavaScript and in loops. With the five networks, the buttons had the same size, colors, icons and order as Machete's; the later changes of the icons are noted in its backlog.
 - Six new strings; none of 1.1.0 changed or removed.
+
+### 2026-12-27: 1.2.0 released
+
+- Published in SVN r3895079, committed by Nilo in a terminal, with new screenshots. The package that WordPress.org serves is identical to the one built from `v1.2.0`, and Plugin Check has no errors.

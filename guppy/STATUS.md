@@ -1,6 +1,6 @@
 # Status
 
-Version 1.1.0 is published on WordPress.org (SVN r3894017, `tags/1.1.0`; git tag `v1.1.0`): https://wordpress.org/plugins/machete-share-block/. New in it: the buttons look the same on every theme, a keyboard focus that can be seen on any background, and PHP 8.2 as the minimum.
+Version 1.2.0 is published on WordPress.org (SVN r3895079, `tags/1.2.0`; git tag `v1.2.0`): https://wordpress.org/plugins/machete-share-block/. New in it: the text of the buttons can be shown always, only on desktop (the default) or never, the buttons are 40px high, and X goes first.
 
 **Status:** inactive: released and working. The next changes are in Machete, in its own backlog.
 
@@ -13,6 +13,8 @@ Notes:
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-27: Released 1.2.0: SVN r3895079, committed by Nilo. The package that WordPress.org serves is identical to the git release.
+- 2026-12-27: Prepared 1.2.0: "Show text" with three options, buttons 40px high, X first, icons of the same size and lighter HTML, to match Machete 5.5. Details in `docs/HANDOFF.md`.
 - 2026-12-26: Released 1.1.0: SVN r3894017, committed by Nilo. The package that WordPress.org serves is identical to the git release.
 - 2026-12-26: Prepared 1.1.0: system font, 16px by default, styles protected from the theme, and PHP 8.2 as the minimum. Decided with Nilo that this plugin and Machete stay independent. Details in `docs/HANDOFF.md`.
 - 2026-12-25: Added the blueprint of the live preview for the WordPress.org page, tested on playground.wordpress.net. Nilo committed it to SVN (r3891528) and made the button public.
